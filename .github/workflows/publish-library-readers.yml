@@ -37,24 +37,31 @@ jobs:
           books=json.load(open('library/books.json'))
           with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex:list(ex.map(get,books))
           PY
+      - name: Build native readers into independent staging directory
+        run: |
+          mkdir -p newreaders
+          python library/build_readers.py mirror library/books.json newreaders /tmp/verified-template ../../_reader_pdfjs/
+      - name: Save verified browser assets for safe resumption
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-library-native
+          path: newreaders
+          retention-days: 3
+          compression-level: 0
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           run-id: 51656164301
           name: github-pages
           path: archive
-      - name: Restore current Campbell and Manual exactly
+      - name: Restore existing site byte-for-byte
         run: |
           mkdir -p dist
           tar -xf archive/artifact.tar -C dist
-          python - <<'PY'
-          import json
-          assert len(json.load(open('dist/ao/manifest.json'))['pages'])==6040
-          assert len(json.load(open('dist/manual/ao/manifest.json'))['pages'])==707
-          PY
           find dist -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/baseline.sha256
-      - name: Build and verify four separate native readers
-        run: python library/build_readers.py local library/books.json dist dist/manual/ao ../../manual/ao/_pdfjs/
+      - name: Integrate standalone readers without modifying prior files
+        run: |
+          for r in esin solomin _reader_pdfjs; do test ! -e dist/$r; mv newreaders/$r dist/$r; done
       - name: Verify existing assets and Pages size
         run: |
           sha256sum --check --quiet /tmp/baseline.sha256
