@@ -2,6 +2,7 @@
 import concurrent.futures,hashlib,json,os,shutil,sys,time,urllib.request
 from pathlib import Path
 import pymupdf as fitz
+from page_labels import page_label
 source,out=Path(sys.argv[1]),Path(sys.argv[2])
 expected=os.environ["SOURCE_SHA256"]
 previous="5f8f64cf6c2afd20ebeb8d2fe9615479da1ee059b5428c9e25a9b12caae85695"
@@ -85,7 +86,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
 assert len(own)==84 and len(chunks)==252
 assert chunks[0]["first"]==1 and chunks[-1]["last"]==6040 and all(a["last"]+1==b["first"] for a,b in zip(chunks,chunks[1:]))
 for f in ("index.html","style.css","reader.js","online.js"):shutil.copyfile(Path(__file__).parent/f,out/f)
-labels=[p.get_label() or str(i+1) for i,p in enumerate(doc)]
+labels=[page_label(p.get_label() or str(i+1)) for i,p in enumerate(doc)]
 toc=[[level,title,page] for level,title,page in doc.get_toc() if 1<=page<=len(doc)]
 assert len(labels)==6040 and any(page==8 and "Авторські права" in title for _,title,page in toc)
 dump(out/"manifest.json",{"source_sha256":checksum,"pdf_source_sha256":previous,"pages":len(doc),"labels":labels,"toc":toc,"chunks":chunks,"image_optimization":None,"partitions":3})
