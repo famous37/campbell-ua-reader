@@ -10,11 +10,14 @@ export async function loadOnlineDocument(pdfjs) {
       const r=await fetch(path,{cache:"no-cache"});
       if(!r.ok)throw Error("Online partition not yet available");
       const a=await r.json();
-      if(a.source_sha256!==m.source_sha256||a.part!==part||a.chunks?.length!==84)throw Error("Online partition incomplete");
+      if(a.source_sha256!==(part===0?m.source_sha256:m.pdf_source_sha256||m.source_sha256)||a.part!==part||a.chunks?.length!==84)throw Error("Online partition incomplete");
       return a;
     }));
-    const all=readiness.flatMap(r=>r.chunks).sort((a,b)=>a.first-b.first);
-    if(all.length!==m.chunks.length||all.some((a,i)=>a.first!==m.chunks[i].first||a.last!==m.chunks[i].last))throw Error("Online partition coverage invalid");
+    const proof=readiness.map(r=>new Map(r.chunks.map(c=>[c.first,c])));
+    if(m.chunks.length!==252||m.chunks.some((c,i)=>{
+      const p=i%3, first=p===0?c.first:c.pdfFirst??c.first, last=p===0?c.last:c.pdfLast??c.last;
+      return proof[p].get(first)?.last!==last;
+    }))throw Error("Online partition coverage invalid");
   }
   const docs=new Map(), texts=new Map();
   const getMeta=async c=>{
