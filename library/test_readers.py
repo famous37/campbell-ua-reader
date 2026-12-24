@@ -34,6 +34,10 @@ with sync_playwright() as pw:
                 p.locator('#viewSettingsClose').click();old=float(p.get_attribute('#pageSurface','data-pdf-scale'));p.locator('#plus').click()
             p.wait_for_function(f'Number(document.querySelector("#pageSurface").dataset.pdfScale)>{old}')
             p.locator('#full').click();p.wait_for_selector('body.reading');p.locator('#exitRead').click();p.wait_for_selector('body:not(.reading)')
-            goto(N);p.locator('#prev').click();check(N-1)
+            # Auto-hidden controls can be explicitly restored by Escape, as in the actual reader.
+            goto(N);p.keyboard.press('Escape');p.locator('#prev').wait_for(state='visible');p.locator('#prev').click();check(N-1)
+            if b['slug']=='solomin':
+                for corrected_page in (17,18,26,27,189):
+                    p.keyboard.press('Escape');goto(corrected_page)
             print('READER PASS',b['slug'],w,N,flush=True);p.close()
     browser.close()

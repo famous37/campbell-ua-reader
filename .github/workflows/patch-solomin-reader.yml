@@ -45,7 +45,7 @@ jobs:
               a=json.load(open(Path('dist')/b['slug']/'assets-index.json'))
               assert a['source_sha256']==b['sha'] and a['pages']==b['pages']
           PY
-      - name: Verify mobile and desktop reader navigation
+      - name: Verify mobile and desktop reader navigation, including corrected figure pages
         run: |
           python -m playwright install --with-deps chromium
           python -m http.server 8124 --directory dist > /tmp/reader-test.log 2>&1 &
