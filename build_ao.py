@@ -135,5 +135,7 @@ controls();json('manifest.json').then(data=>{
     # Keep the preceding Campbell interface as fallback; new stable reader is the default.
     shutil.copyfile(root/'index.html',root/'legacy.html')
     (root/'index.html').write_text("""<!doctype html><html lang="uk"><meta charset="utf-8"><title>Оперативна ортопедія Кемпбелла</title><script>const u=new URL('ao/',location.href);u.search=location.search;u.hash=location.hash;location.replace(u.href)</script><a href="ao/">Відкрити читалку</a><a href="legacy.html">Попередня версія</a></html>""")
+    from preserve_manual_release import preserve_manual_release
+    preserve_manual_release(root)
     print('AO reader prepared:',len(pages),'sheets',len(base['toc']),'TOC entries',flush=True)
 if __name__=='__main__':build_ao(*sys.argv[1:])
