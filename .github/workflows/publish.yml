@@ -4,11 +4,6 @@ on:
   push:
     paths:
       - '.github/workflows/publish.yml'
-      - 'build_online.py'
-      - 'online.js'
-      - 'reader.js'
-      - 'style.css'
-      - 'index.html'
 permissions:
   contents: read
   pages: write
@@ -35,6 +30,21 @@ jobs:
           PART_ID: "0"
           SOURCE_SHA256: f415c7960534c73e2730a88c5ce54c7ec30a084bf6371108038cd1c1d52babfa
         run: python build_online.py /tmp/campbell.pdf dist
+      - name: Prepare proven AO R3 reader and PDF.js distribution
+        run: |
+          mkdir -p /tmp/pdfjs
+          npm pack pdfjs-dist@6.5.438 --pack-destination /tmp/pdfjs
+          tar -xf /tmp/pdfjs/pdfjs-dist-6.5.438.tgz -C /tmp/pdfjs
+          python build_ao.py /tmp/campbell.pdf dist /tmp/pdfjs/package
+          node --check dist/ao/chunk-engine.js
+          node --check dist/ao/reader-native.js
+          test "$(du -sb dist | cut -f1)" -lt 980000000
+      - name: Test AO reader at mobile and desktop sizes
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          python -m http.server 8124 --directory dist > /tmp/campbell-test-server.log 2>&1 &
+          python test_ao.py http://127.0.0.1:8124/ao/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
