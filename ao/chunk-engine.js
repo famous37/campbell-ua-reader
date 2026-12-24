@@ -7,7 +7,7 @@ const docs=new Map();
 // The December design refresh preserves page identities across all three sites.
 // During deployment accept a block with its live, verified partition receipt;
 // the published master PDF remains private.
-const allowedSource=new Set(['f415c7960534c73e2730a88c5ce54c7ec30a084bf6371108038cd1c1d52babfa','1708cd56c74cc47e902d2bc10acb0ac0bd6a659528e65b3a6cd4c91fbaed0198']);
+const allowedSource=new Set(['f415c7960534c73e2730a88c5ce54c7ec30a084bf6371108038cd1c1d52babfa','1708cd56c74cc47e902d2bc10acb0ac0bd6a659528e65b3a6cd4c91fbaed0198','5f8f64cf6c2afd20ebeb8d2fe9615479da1ee059b5428c9e25a9b12caae85695']);
 async function verifiedLength(c,bytes){
   if(bytes.length===c.bytes)return true;
   const readyURL=new URL('../ready.json',new URL(c.url,root));
