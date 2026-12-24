@@ -6,6 +6,7 @@ on:
       - '.github/workflows/publish.yml'
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -17,20 +18,43 @@ jobs:
     timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
+      - name: Restore previously verified Pages artifact
+        id: restore
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          run-id: 51486836025
+          github-token: ${{ github.token }}
+          path: /tmp/campbell-artifact
+      - name: Apply latest AO interface without rebuilding PDF
+        id: update
+        if: steps.restore.outcome == 'success'
+        continue-on-error: true
+        run: |
+          mkdir -p dist
+          tar -xf /tmp/campbell-artifact/artifact.tar -C dist
+          python update_ao.py
+          node --check dist/ao/reader-native.js
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install 'pymupdf>=1.26.0,<1.27' 'gdown>=5.2,<6'
+      - if: steps.update.outcome != 'success'
+        run: pip install 'pymupdf>=1.26.0,<1.27' 'gdown>=5.2,<6'
       - name: Download and verify authorized source
+        if: steps.update.outcome != 'success'
         run: |
+          rm -rf dist
           gdown 'https://drive.google.com/uc?id=1XzYrp6MWypiNdZle05SnE7Q3lpWrsYt8' -O /tmp/campbell.pdf
           echo 'f415c7960534c73e2730a88c5ce54c7ec30a084bf6371108038cd1c1d52babfa  /tmp/campbell.pdf' | sha256sum --check
       - name: Generate native chunks and search index
+        if: steps.update.outcome != 'success'
         env:
           PART_ID: "0"
           SOURCE_SHA256: f415c7960534c73e2730a88c5ce54c7ec30a084bf6371108038cd1c1d52babfa
         run: python build_online.py /tmp/campbell.pdf dist
       - name: Prepare proven AO R3 reader and PDF.js distribution
+        if: steps.update.outcome != 'success'
         run: |
           mkdir -p /tmp/pdfjs
           npm pack pdfjs-dist@6.5.438 --pack-destination /tmp/pdfjs
@@ -45,6 +69,7 @@ jobs:
           python -m playwright install --with-deps chromium
           python -m http.server 8124 --directory dist > /tmp/campbell-test-server.log 2>&1 &
           python test_ao.py http://127.0.0.1:8124/ao/
+          python test_glass.py http://127.0.0.1:8124/ao/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

@@ -56,9 +56,9 @@ def build_ao(pdf_path,root,pdfjs_dir):
     dump(out/'chunks.json',dict(pages=len(doc),chunks=chunks,assets=assets))
     # Exact AO R3 UI structure and styles, with independent Campbell storage and labels.
     html=(src/'index.html').read_text().replace('Принципи лікування переломів AO','Оперативна ортопедія Кемпбелла').replace('Український переклад та доповнення · д-р Василь Шлемко','15-те видання · переклад д-ра Василя Шлемка').replace('max="1062"','max="6039"')
-    html=html.replace('<script src="reader.js" defer></script><script src="ui.js?v=5.2" defer></script>','<script src="chunk-engine.js?v=campbell-ao1" defer></script><script src="reader-native.js?v=campbell-ao1" defer></script>').replace('style.css?v=5.2','style.css?v=campbell-ao1').replace('<div class="count">','<span id="printed"></span><div class="count">')
-    (out/'index.html').write_text(html)
-    css=(src/'style.css').read_text()+'\n#printed{position:absolute;bottom:calc(100% + 7px);left:8px;background:#143247e0;color:white;padding:3px 8px;border-radius:8px;font:12px system-ui;pointer-events:none}.toolbar{position:relative}'
+    html=html.replace('<script src="reader.js" defer></script><script src="ui.js?v=5.2" defer></script>','<script src="chunk-engine.js?v=campbell-722" defer></script><script src="reader-native.js?v=campbell-722" defer></script>').replace('style.css?v=5.2','style.css?v=campbell-722').replace('<div class="count">','<span id="printed"></span><div class="count">')
+    (out/'index.html').write_text(html.replace('Налаштування читання</strong>','Вигляд сторінки</strong>'))
+    css='\n'.join((src/f).read_text() for f in ('style.css','desk.css','glass.css'))
     (out/'style.css').write_text(css)
     core=(src/'core.js').read_text().replace("ao-fracture-reader:v1:","campbell-ao-reader:v1:")
     core=core.replace('const texts=await indexCache.get(c.src);','const part=await indexCache.get(c.src);const texts=part.texts||part;if(indexCache.size>16)indexCache.delete(indexCache.keys().next().value);')
@@ -87,7 +87,7 @@ controls();json('manifest.json').then(data=>{
 }).catch(e=>{console.error(e);status.textContent='Не вдалося підключити книгу. Оновіть сторінку.'});
 """
     ui=(src/'ui.js').read_text().replace("'ao-reader-display-v1'","'campbell-ao-display-v1'")
-    ui=ui.replace("coreControls();","coreControls();if(m){$('printed').textContent='с. '+m.pages[n-1].label;$('page').ariaLabel='Номер аркуша'}",1)
+    ui=ui.replace("coreControls();","coreControls();if(m){$('page').ariaLabel='Номер аркуша'}",1)
     def splice(s,start,end,new):
         a=s.index(start);b=s.index(end,a);return s[:a]+new+s[b:]
     ui=splice(ui,"  function clearSurface(){","  const editable=t=>",'''  window.aoNative.attach(surface);
@@ -115,7 +115,8 @@ controls();json('manifest.json').then(data=>{
     ui=ui.replace(old,"      links(target,t);")
     ui=ui.replace("  updateFitControl();\n};","  updateFitControl();\n  if(!view.hasAttribute('aria-busy'))window.aoNative.schedule(n);\n};",1)
     ui=ui.replace("}catch{if(t===seq){paper.hidden=true;stage.hidden=true;","}catch(error){console.error('Native PDF page',target,error);if(t===seq){paper.hidden=true;stage.hidden=true;")
-    (out/'reader-native.js').write_text(core+"\n;\n"+ui)
+    from ao.modern import modernize
+    (out/'reader-native.js').write_text(modernize(core+"\n;\n"+ui,src))
     shutil.copyfile(src/'chunk-engine.js',out/'chunk-engine.js')
     # Keep the preceding Campbell interface as fallback; new stable reader is the default.
     shutil.copyfile(root/'index.html',root/'legacy.html')
