@@ -1,4 +1,5 @@
 name: Build online Campbell reader
+# Transitional deployment: preserve the current AO UI while preparing the verified design edition.
 on:
   workflow_dispatch:
   push:
