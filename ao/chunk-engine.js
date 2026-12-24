@@ -4,6 +4,19 @@
 let surface=null,active=null,openToken=0,renderToken=0,task=null,timer=0,lastKey='';
 const root=new URL('.',location.href);
 const docs=new Map();
+// The December design refresh preserves page identities across all three sites.
+// During deployment accept a block with its live, verified partition receipt;
+// the published master PDF remains private.
+const allowedSource=new Set(['f415c7960534c73e2730a88c5ce54c7ec30a084bf6371108038cd1c1d52babfa','1708cd56c74cc47e902d2bc10acb0ac0bd6a659528e65b3a6cd4c91fbaed0198']);
+async function verifiedLength(c,bytes){
+  if(bytes.length===c.bytes)return true;
+  const readyURL=new URL('../ready.json',new URL(c.url,root));
+  const response=await fetch(readyURL,{cache:'reload'});
+  if(!response.ok)return false;
+  const ready=await response.json();
+  const row=ready.chunks?.find(x=>x.first===c.first&&x.last===c.last);
+  return allowedSource.has(ready.source_sha256)&&row?.bytes===bytes.length;
+}
 let configPromise,enginePromise;
 const config=()=>configPromise??=fetch(new URL('chunks.json',root)).then(r=>{if(!r.ok)throw Error('PDF index '+r.status);return r.json()});
 const engine=()=>enginePromise??=import(new URL('_pdfjs/build/pdf.mjs',root).href).then(pdf=>{
@@ -33,7 +46,7 @@ async function getDoc(c,index){
           const response=await fetch(new URL(c.url,root),{cache:attempt?'reload':'no-cache'});
           if(!response.ok)throw Error('PDF block HTTP '+response.status);
           const bytes=new Uint8Array(await response.arrayBuffer());
-          if(bytes.length!==c.bytes||String.fromCharCode(...bytes.subarray(0,5))!=='%PDF-')throw Error('Incomplete PDF block '+c.url+' ('+bytes.length+' bytes)');
+          if(String.fromCharCode(...bytes.subarray(0,5))!=='%PDF-'||!(await verifiedLength(c,bytes)))throw Error('Incomplete PDF block '+c.url+' ('+bytes.length+' bytes)');
           // Keep parsing in the PDF worker, but use the mature main-thread canvas
           // renderer. Avoid separate renderer-worker lifetime races on reload.
           const options={data:bytes,password:'',cMapPacked:true,isEvalSupported:false,
@@ -42,7 +55,9 @@ async function getDoc(c,index){
           if(attempt)options.useWasm=false;
           for(const [key,path] of Object.entries(index.assets||{}))options[key]=new URL(path,root).href;
           entry.loading=pdf.getDocument(options);
-          return await entry.loading.promise;
+          const d=await entry.loading.promise;
+          if(d.numPages!==c.last-c.first+1)throw Error('Incorrect page coverage '+c.url);
+          return d;
         }catch(error){
           failure=error;
           console.warn('PDF block attempt '+(attempt+1),c.url,error);
