@@ -56,7 +56,7 @@ def build_ao(pdf_path,root,pdfjs_dir):
     dump(out/'chunks.json',dict(pages=len(doc),chunks=chunks,assets=assets))
     # Exact AO R3 UI structure and styles, with independent Campbell storage and labels.
     html=(src/'index.html').read_text().replace('Принципи лікування переломів AO','Оперативна ортопедія Кемпбелла').replace('Український переклад та доповнення · д-р Василь Шлемко','15-те видання · переклад д-ра Василя Шлемка').replace('max="1062"','max="6039"')
-    html=html.replace('<script src="reader.js" defer></script><script src="ui.js?v=5.2" defer></script>','<script src="chunk-engine.js?v=campbell-722-design-20261224" defer></script><script src="reader-native.js?v=campbell-722-design-20261224" defer></script>').replace('style.css?v=5.2','style.css?v=campbell-722-design-20261224').replace('<div class="count">','<span id="printed"></span><div class="count">')
+    html=html.replace('<script src="reader.js" defer></script><script src="ui.js?v=5.2" defer></script>','<script src="chunk-engine.js?v=campbell-722-final-20261224" defer></script><script src="reader-native.js?v=campbell-722-final-20261224" defer></script>').replace('style.css?v=5.2','style.css?v=campbell-722-final-20261224').replace('<div class="count">','<span id="printed"></span><div class="count">')
     (out/'index.html').write_text(html.replace('Налаштування читання</strong>','Вигляд сторінки</strong>'))
     css='\n'.join((src/f).read_text() for f in ('style.css','desk.css','glass.css'))
     (out/'style.css').write_text(css)
