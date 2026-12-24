@@ -7,7 +7,8 @@ def build_ao(pdf_path,root,pdfjs_dir):
     root=Path(root);src=Path(__file__).parent/'ao'
     out=root/'ao';out.mkdir(exist_ok=True)
     (out/'links').mkdir(exist_ok=True)
-    doc=fitz.open(pdf_path);assert len(doc)==6039
+    (out/'links6040').mkdir(exist_ok=True)
+    doc=fitz.open(pdf_path);assert len(doc)==6040
     base=json.loads((root/'manifest.json').read_text())
     source_sha=base['source_sha256']
     readiness=[json.loads((root/'ready.json').read_text())]
@@ -15,10 +16,10 @@ def build_ao(pdf_path,root,pdfjs_dir):
         url=f'https://famous37.github.io/campbell-ua-data-{group}/ready.json?edition={source_sha}'
         with urllib.request.urlopen(url,timeout=90) as r:
             readiness.append(json.load(r))
-    by_first={}
+    by_first=[]
     for i,ready in enumerate(readiness):
-        assert ready['source_sha256']==source_sha and ready['part']==i and len(ready['chunks'])==84
-        by_first.update({x['first']:x for x in ready['chunks']})
+        assert ready['source_sha256']==(source_sha if i==0 else base['pdf_source_sha256']) and ready['part']==i and len(ready['chunks'])==84
+        by_first.append({x['first']:x for x in ready['chunks']})
     def dump(path,obj):
         path.write_text(json.dumps(obj,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     pages=[]
@@ -32,18 +33,23 @@ def build_ao(pdf_path,root,pdfjs_dir):
             elif lk.get('kind')==fitz.LINK_URI and lk.get('uri','').startswith(('https://','http://','mailto:')):item['url']=lk['uri']
             else:continue
             links.append(item)
-        if links:dump(out/'links'/f'{i:05}.json',links)
+        if links:
+            dump(out/'links6040'/f'{i:05}.json',links)
+            if i!=8:
+                oldlinks=[{**lk,'page':lk['page']-(lk['page']>8)} if 'page' in lk else lk for lk in links if lk.get('page')!=8]
+                if oldlinks:dump(out/'links'/f'{i-(i>8):05}.json',oldlinks)
         pages.append(dict(width=p.rect.width,height=p.rect.height,label=p.get_label() or str(i),links=len(links)))
     def rel(path):
         # Existing main and sibling sites share a single origin.
         return '../'+path
     chunks=[]
-    for c in base['chunks']:
-        proof=by_first[c['first']]
-        assert proof['last']==c['last']
+    for j,c in enumerate(base['chunks']):
+        part=j%3
+        proof=by_first[part][c['first'] if part==0 else c['pdfFirst']]
+        assert proof['last']==(c['last'] if part==0 else c['pdfLast'])
         chunks.append(dict(first=c['first'],last=c['last'],url=rel(c['url']),bytes=proof['bytes']))
-    assert len(chunks)==252 and chunks[0]['first']==1 and chunks[-1]['last']==6039
-    dump(out/'manifest.json',dict(pages=pages,toc=[dict(level=l,title=t,page=p) for l,t,p in base['toc']],linksEndpoint='links/',searchChunks=[dict(start=c['first'],src=rel(c['text'])) for c in base['chunks']],source_sha256=source_sha))
+    assert len(chunks)==252 and chunks[0]['first']==1 and chunks[-1]['last']==6040
+    dump(out/'manifest.json',dict(pages=pages,toc=[dict(level=l,title=t,page=p) for l,t,p in base['toc']],linksEndpoint='links6040/',searchChunks=[dict(start=c['first'],src=rel(c['text'])) for c in base['chunks']],source_sha256=source_sha))
     lib=out/'_pdfjs';lib.mkdir(exist_ok=True)
     pdfjs_dir=Path(pdfjs_dir)
     build=pdfjs_dir/'legacy'/'build'
@@ -55,8 +61,8 @@ def build_ao(pdf_path,root,pdfjs_dir):
             shutil.copytree(pdfjs_dir/name,lib/name,dirs_exist_ok=True);assets[key]=f'_pdfjs/{name}/'
     dump(out/'chunks.json',dict(pages=len(doc),chunks=chunks,assets=assets))
     # Exact AO R3 UI structure and styles, with independent Campbell storage and labels.
-    html=(src/'index.html').read_text().replace('Принципи лікування переломів AO','Оперативна ортопедія Кемпбелла').replace('Український переклад та доповнення · д-р Василь Шлемко','15-те видання · переклад д-ра Василя Шлемка').replace('max="1062"','max="6039"')
-    html=html.replace('<script src="reader.js" defer></script><script src="ui.js?v=5.2" defer></script>','<script src="chunk-engine.js?v=campbell-722-final-20261224" defer></script><script src="reader-native.js?v=campbell-722-final-20261224" defer></script>').replace('style.css?v=5.2','style.css?v=campbell-722-final-20261224').replace('<div class="count">','<span id="printed"></span><div class="count">')
+    html=(src/'index.html').read_text().replace('Принципи лікування переломів AO','Оперативна ортопедія Кемпбелла').replace('Український переклад та доповнення · д-р Василь Шлемко','15-те видання · переклад д-ра Василя Шлемка').replace('max="1062"','max="6040"')
+    html=html.replace('<script src="reader.js" defer></script><script src="ui.js?v=5.2" defer></script>','<script src="chunk-engine.js?v=campbell-722-copyright-20261224" defer></script><script src="reader-native.js?v=campbell-722-copyright-20261224" defer></script>').replace('style.css?v=5.2','style.css?v=campbell-722-copyright-20261224').replace('<div class="count">','<span id="printed"></span><div class="count">')
     (out/'index.html').write_text(html.replace('Налаштування читання</strong>','Вигляд сторінки</strong>'))
     css='\n'.join((src/f).read_text() for f in ('style.css','desk.css','glass.css'))
     (out/'style.css').write_text(css)
@@ -72,14 +78,21 @@ let hits=0;const total""")
     core=core[:core.rindex("controls();json(")]+"""
 controls();json('manifest.json').then(data=>{
  m=data;
- if(!Array.isArray(m.pages)||m.pages.length!==6039)throw Error('manifest');
+ if(!Array.isArray(m.pages)||m.pages.length!==6040)throw Error('manifest');
  try{if(!read('migrated',false)){
-   const prefix='campbell-online:'+m.source_sha256;
+   const prefix='campbell-online:5f8f64cf6c2afd20ebeb8d2fe9615479da1ee059b5428c9e25a9b12caae85695';
    const prior=JSON.parse(localStorage.getItem(prefix+':marks')||'[]');
    if(Array.isArray(prior))marks=[...new Set([...marks,...prior.map(x=>x.page)])];
    if(!read('page',0))save('page',JSON.parse(localStorage.getItem(prefix+':last')||'1'));
    save('migrated',true);
- }}catch{}
+ }
+ if(!read('copyright6040Migrated',false)){
+   const shift=p=>Number.isInteger(p)&&p>=8?p+1:p;
+   marks=[...new Set(marks.map(shift))];save('marks',marks);
+   const saved=read('page',1);save('page',shift(saved));
+   save('copyright6040Migrated',true);
+ }
+ }catch{}
  marks=marks.filter(p=>Number.isInteger(p)&&p>=1&&p<=m.pages.length);
  const q=new URLSearchParams(location.search),h=new URLSearchParams(location.hash.slice(1));
  const label=h.get('s'),indexed=label?m.pages.findIndex(x=>x.label===label)+1:0;
