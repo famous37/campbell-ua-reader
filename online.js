@@ -4,6 +4,18 @@ export async function loadOnlineDocument(pdfjs) {
   const m=await r.json();
   if(!m.pages||!m.chunks?.length)throw Error("Online manifest invalid");
   const chunkFor=n=>{const c=m.chunks.find(x=>n>=x.first&&n<=x.last);if(!c)throw Error("Page unavailable");return c};
+  if(m.partitions===3){
+    const readiness=await Promise.all([0,1,2].map(async part=>{
+      const path=part===0?"ready.json":`../campbell-ua-data-${part}/ready.json`;
+      const r=await fetch(path,{cache:"no-cache"});
+      if(!r.ok)throw Error("Online partition not yet available");
+      const a=await r.json();
+      if(a.source_sha256!==m.source_sha256||a.part!==part||a.chunks?.length!==84)throw Error("Online partition incomplete");
+      return a;
+    }));
+    const all=readiness.flatMap(r=>r.chunks).sort((a,b)=>a.first-b.first);
+    if(all.length!==m.chunks.length||all.some((a,i)=>a.first!==m.chunks[i].first||a.last!==m.chunks[i].last))throw Error("Online partition coverage invalid");
+  }
   const docs=new Map(), texts=new Map();
   const getMeta=async c=>{
     if(!texts.has(c.first)){
