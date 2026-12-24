@@ -32,6 +32,7 @@ jobs:
           echo 'f415c7960534c73e2730a88c5ce54c7ec30a084bf6371108038cd1c1d52babfa  /tmp/campbell.pdf' | sha256sum --check
       - name: Generate native chunks and search index
         env:
+          PART_ID: "0"
           SOURCE_SHA256: f415c7960534c73e2730a88c5ce54c7ec30a084bf6371108038cd1c1d52babfa
         run: python build_online.py /tmp/campbell.pdf dist
       - uses: actions/upload-pages-artifact@v3
