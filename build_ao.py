@@ -2,6 +2,7 @@
 from pathlib import Path
 import json,shutil,urllib.request,os,sys
 import pymupdf as fitz
+from page_labels import page_label
 
 def build_ao(pdf_path,root,pdfjs_dir):
     root=Path(root);src=Path(__file__).parent/'ao'
@@ -38,7 +39,7 @@ def build_ao(pdf_path,root,pdfjs_dir):
             if i!=8:
                 oldlinks=[{**lk,'page':lk['page']-(lk['page']>8)} if 'page' in lk else lk for lk in links if lk.get('page')!=8]
                 if oldlinks:dump(out/'links'/f'{i-(i>8):05}.json',oldlinks)
-        pages.append(dict(width=p.rect.width,height=p.rect.height,label=p.get_label() or str(i),links=len(links)))
+        pages.append(dict(width=p.rect.width,height=p.rect.height,label=page_label(p.get_label() or str(i)),links=len(links)))
     def rel(path):
         # Existing main and sibling sites share a single origin.
         return '../'+path
