@@ -1,3 +1,4 @@
+import {loadOnlineDocument} from "./online.js";
 import * as pdfjs from "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.mjs";
 pdfjs.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.mjs";
 const $=id=>document.getElementById(id), viewport=$("viewport"), canvas=$("canvas"), paper=$("paper");
@@ -36,7 +37,7 @@ $("bookmark").onclick=()=>{if(!state.doc)return;let marks=bookmarks();const ix=m
 function updateSaved(){const target=$("saved");target.replaceChildren();const marks=bookmarks();if(!marks.length){target.textContent="Немає закладок.";return}for(const m of marks.sort((a,b)=>a.page-b.page)){const row=document.createElement("div"),b=document.createElement("button"),remove=document.createElement("button");row.className="saved-row";b.className="saved-item";b.textContent="Сторінка "+m.label;b.onclick=()=>{go(m.page);closePanel()};remove.textContent="×";remove.setAttribute("aria-label","Видалити закладку");remove.onclick=()=>{save(state.key+":marks",bookmarks().filter(x=>x.page!==m.page));updateSaved();markStar()};row.append(b,remove);target.append(row)}}
 const normalize=s=>s.normalize("NFKC").toLocaleLowerCase("uk").replace(/[’ʼ‘]/g,"'").replace(/\s+/g," ");
 $("searchForm").onsubmit=async e=>{e.preventDefault();if(!state.doc)return;let q=normalize($("query").value.trim());if(!q)return;let doc=state.doc,token=++state.searchToken,res=$("results"),count=0;res.replaceChildren();$("cancelSearch").hidden=false;
-try{for(let i=1;i<=doc.numPages;i++){if(token!==state.searchToken||state.doc!==doc)return;const p=await doc.getPage(i);const txt=normalize((await p.getTextContent()).items.map(x=>x.str||"").join(" "));if(token!==state.searchToken)return;const index=txt.indexOf(q);if(index>=0){count++;const b=document.createElement("button");b.className="result";b.textContent="Сторінка "+(state.labels?.[i-1]||i);const small=document.createElement("small");small.textContent="…"+txt.slice(Math.max(0,index-45),index+q.length+90)+"…";b.append(small);b.onclick=()=>{go(i);closePanel()};res.append(b)}if(i!==state.page)p.cleanup();$("searchStatus").textContent=i+" / "+doc.numPages+" · Знайдено: "+count;if(i%5===0)await wait();}}catch(e){$("searchStatus").textContent="Пошук перервано.";console.error(e)}finally{if(token===state.searchToken)$("cancelSearch").hidden=true}};
+try{for(let i=1;i<=doc.numPages;i++){if(token!==state.searchToken||state.doc!==doc)return;let p=null;const txt=normalize(doc.getTextForPage?await doc.getTextForPage(i):(await (p=await doc.getPage(i)).getTextContent()).items.map(x=>x.str||"").join(" "));if(token!==state.searchToken)return;const index=txt.indexOf(q);if(index>=0){count++;const b=document.createElement("button");b.className="result";b.textContent="Сторінка "+(state.labels?.[i-1]||i);const small=document.createElement("small");small.textContent="…"+txt.slice(Math.max(0,index-45),index+q.length+90)+"…";b.append(small);b.onclick=()=>{go(i);closePanel()};res.append(b)}if(p&&i!==state.page)p.cleanup();$("searchStatus").textContent=i+" / "+doc.numPages+" · Знайдено: "+count;if(i%5===0)await wait();}}catch(e){$("searchStatus").textContent="Пошук перервано.";console.error(e)}finally{if(token===state.searchToken)$("cancelSearch").hidden=true}};
 $("cancelSearch").onclick=()=>{state.searchToken++;$("cancelSearch").hidden=true;$("searchStatus").textContent+=" · зупинено"};
 $("theme").onclick=()=>{document.body.classList.toggle("dark");save("campbell:dark",document.body.classList.contains("dark"))};if(read("campbell:dark",false))document.body.classList.add("dark");
 $("fullscreen").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else status("Повноекранний режим недоступний у цьому браузері.")}catch{status("Повноекранний режим недоступний.")}};
@@ -45,4 +46,18 @@ let touch=null,pinch=null;viewport.addEventListener("touchstart",e=>{if(e.touche
 viewport.addEventListener("touchmove",e=>{if(e.touches.length===2&&pinch){e.preventDefault();pinch.factor=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY)/pinch.d}},{passive:false});
 viewport.addEventListener("touchend",e=>{if(pinch&&e.touches.length===0){if(pinch.factor&&Math.abs(pinch.factor-1)>.08)zoom(pinch.factor);pinch=null;return}if(!touch||!state.doc)return;let t=e.changedTouches[0],dx=t.clientX-touch.x,dy=t.clientY-touch.y;if(state.zoom<=1.01&&Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8&&performance.now()-touch.t<650)go(state.page+(dx<0?1:-1));touch=null},{passive:true});
 paper.addEventListener("click",e=>{if(!e.target.closest("button")&&!getSelection()?.toString())document.body.classList.toggle("reading")});document.addEventListener("pointerdown",e=>{if(document.body.classList.contains("reading")&&(e.clientY<45||e.clientY>innerHeight-45))document.body.classList.remove("reading")});
-const params=new URLSearchParams(location.search);if(params.has("pdf")){$("url").value=params.get("pdf");$("openUrl").click()}
+const params=new URLSearchParams(location.search);
+async function openOnline(){
+ const token=++state.loading;
+ status("Завантажую онлайн-видання…");
+ try{
+  const doc=await loadOnlineDocument(pdfjs);
+  if(token!==state.loading){await doc.destroy();return}
+  state.doc=doc;state.task={destroy:()=>doc.destroy()};state.key="campbell-online:"+doc.sourceChecksum;
+  state.labels=await doc.getPageLabels();state.page=Math.max(1,Math.min(doc.numPages,Number(params.get("page"))||read(state.key+":last",1)));
+  state.zoom=1;state.fit=true;$("welcome").hidden=true;$("bottom").hidden=false;paper.hidden=false;
+  $("pageTotal").textContent="/ "+doc.numPages;
+  await renderPage();buildOutline(doc);updateSaved();
+ }catch(e){if(token===state.loading){status("Онлайн-видання ще готується. Можна відкрити локальний PDF.");console.warn(e)}}
+}
+if(params.has("pdf")){$("url").value=params.get("pdf");$("openUrl").click()}else if(!params.has("local"))openOnline();
