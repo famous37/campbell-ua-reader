@@ -19,7 +19,14 @@ with sync_playwright() as pw:
             p.goto(route+'#p=1');check(1);p.locator('#next').click();check(2)
             goto(b['cp']);assert 'Копірайт' in p.inner_text('#printed')
             goto(min(25,N));p.locator('#mark').click();assert p.get_attribute('#mark','aria-pressed')=='true'
-            p.locator('#toc').click();p.locator('#search').fill('Обкладинка');p.get_by_text('Обкладинка',exact=False).first.wait_for();p.locator('#close').click()
+            p.locator('#toc').click();p.locator('#panel[open]').wait_for()
+            p.locator('#tabToc').click();p.locator('#search').fill('Від перекладача')
+            hit=p.locator('#entries button:visible').filter(has_text='Від перекладача').first
+            hit.wait_for();hit.click();check(2)
+            p.locator('#toc').click();p.locator('#tabSearch').click();p.locator('#search').fill('перекладача');p.locator('#search').press('Enter')
+            p.wait_for_function("document.querySelector('#note').textContent.includes('Знайдено сторінок:')")
+            assert p.locator('#entries button:visible').count()>0
+            p.locator('#close').click();goto(min(25,N))
             p.locator('#viewSettingsOpen').click()
             if w<600:
                 old=float(p.get_attribute('#pageSurface','data-pdf-scale'));p.locator('#plus').click();p.locator('#viewSettingsClose').click()
