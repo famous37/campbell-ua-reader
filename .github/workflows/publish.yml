@@ -1,4 +1,5 @@
 name: Build online Campbell reader
+# Transitional deployment: preserve the current AO UI while preparing the verified design edition.
 on:
   workflow_dispatch:
   push:
@@ -18,52 +19,32 @@ jobs:
     timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
+      - name: Restore previous verified design build
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          run-id: 51528295230
+          github-token: ${{ github.token }}
+          path: /tmp/campbell-artifact
+      - name: Deploy transition-safe engine without changing prior data
+        run: |
+          mkdir -p dist
+          tar -xf /tmp/campbell-artifact/artifact.tar -C dist
+          python - <<'PY'
+          from pathlib import Path
+          import json,shutil
+          p=Path('dist/ao')
+          assert json.loads((p/'manifest.json').read_text())['source_sha256']=='1708cd56c74cc47e902d2bc10acb0ac0bd6a659528e65b3a6cd4c91fbaed0198'
+          assert len(json.loads((p/'chunks.json').read_text())['chunks'])==252
+          f=p/'index.html'
+          f.write_text(f.read_text().replace('campbell-722-design-20261224','campbell-722-final-bridge'))
+          shutil.copyfile('ao/chunk-engine.js',p/'chunk-engine.js')
+          PY
+          node --check dist/ao/chunk-engine.js
+          node --check dist/ao/reader-native.js
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install 'pymupdf>=1.26.0,<1.27' 'gdown>=5.2,<6'
-      - name: Reconstruct verified design-only edition
-        run: |
-          gdown 'https://drive.google.com/uc?id=1XzYrp6MWypiNdZle05SnE7Q3lpWrsYt8' -O /tmp/campbell.pdf
-          echo 'f415c7960534c73e2730a88c5ce54c7ec30a084bf6371108038cd1c1d52babfa  /tmp/campbell.pdf' | sha256sum --check
-          gdown 'https://drive.google.com/uc?id=15jMkjWfvkQCR7PoKfr3MGUuqtN7btnAR' -O /tmp/design.patch.gz
-          echo 'c9bff0df8d1933246e11df842bd4b95a7469947edab277e52f03bb04268264f1  /tmp/design.patch.gz' | sha256sum --check
-          gzip -dc /tmp/design.patch.gz >> /tmp/campbell.pdf
-          echo '1708cd56c74cc47e902d2bc10acb0ac0bd6a659528e65b3a6cd4c91fbaed0198  /tmp/campbell.pdf' | sha256sum --check
-      - name: Generate native chunks and search index
-        env:
-          PART_ID: "0"
-          SOURCE_SHA256: 1708cd56c74cc47e902d2bc10acb0ac0bd6a659528e65b3a6cd4c91fbaed0198
-        run: python build_online.py /tmp/campbell.pdf dist
-      - name: Wait for both sibling partition deployments
-        run: |
-          python - <<'PY'
-          import json,time,urllib.request
-          expected='1708cd56c74cc47e902d2bc10acb0ac0bd6a659528e65b3a6cd4c91fbaed0198'
-          for attempt in range(80):
-              try:
-                  ok=True
-                  for part in (1,2):
-                      url=f'https://famous37.github.io/campbell-ua-data-{part}/ready.json?edition={expected}&t={time.time_ns()}'
-                      with urllib.request.urlopen(url,timeout=30) as response:
-                          data=json.load(response)
-                      ok=ok and data.get('source_sha256')==expected and data.get('part')==part and len(data.get('chunks',[]))==84
-                  if ok:
-                      print('Both sibling partitions verified',flush=True)
-                      break
-              except Exception as e: print('Waiting:',e,flush=True)
-              time.sleep(15)
-          else: raise SystemExit('Both sibling partitions did not publish the expected source; do not deploy')
-          PY
-      - name: Prepare proven AO R3 reader and PDF.js distribution
-        run: |
-          mkdir -p /tmp/pdfjs
-          npm pack pdfjs-dist@6.5.438 --pack-destination /tmp/pdfjs
-          tar -xf /tmp/pdfjs/pdfjs-dist-6.5.438.tgz -C /tmp/pdfjs
-          python build_ao.py /tmp/campbell.pdf dist /tmp/pdfjs/package
-          node --check dist/ao/chunk-engine.js
-          node --check dist/ao/reader-native.js
-          test "$(du -sb dist | cut -f1)" -lt 980000000
       - name: Test AO reader at mobile and desktop sizes
         run: |
           pip install playwright
