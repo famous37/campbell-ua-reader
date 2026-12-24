@@ -12,7 +12,7 @@ def build_ao(pdf_path,root,pdfjs_dir):
     source_sha=base['source_sha256']
     readiness=[json.loads((root/'ready.json').read_text())]
     for group in (1,2):
-        url=f'https://famous37.github.io/campbell-ua-data-{group}/ready.json'
+        url=f'https://famous37.github.io/campbell-ua-data-{group}/ready.json?edition={source_sha}'
         with urllib.request.urlopen(url,timeout=90) as r:
             readiness.append(json.load(r))
     by_first={}
@@ -56,7 +56,7 @@ def build_ao(pdf_path,root,pdfjs_dir):
     dump(out/'chunks.json',dict(pages=len(doc),chunks=chunks,assets=assets))
     # Exact AO R3 UI structure and styles, with independent Campbell storage and labels.
     html=(src/'index.html').read_text().replace('Принципи лікування переломів AO','Оперативна ортопедія Кемпбелла').replace('Український переклад та доповнення · д-р Василь Шлемко','15-те видання · переклад д-ра Василя Шлемка').replace('max="1062"','max="6039"')
-    html=html.replace('<script src="reader.js" defer></script><script src="ui.js?v=5.2" defer></script>','<script src="chunk-engine.js?v=campbell-722" defer></script><script src="reader-native.js?v=campbell-722" defer></script>').replace('style.css?v=5.2','style.css?v=campbell-722').replace('<div class="count">','<span id="printed"></span><div class="count">')
+    html=html.replace('<script src="reader.js" defer></script><script src="ui.js?v=5.2" defer></script>','<script src="chunk-engine.js?v=campbell-722-design-20261224" defer></script><script src="reader-native.js?v=campbell-722-design-20261224" defer></script>').replace('style.css?v=5.2','style.css?v=campbell-722-design-20261224').replace('<div class="count">','<span id="printed"></span><div class="count">')
     (out/'index.html').write_text(html.replace('Налаштування читання</strong>','Вигляд сторінки</strong>'))
     css='\n'.join((src/f).read_text() for f in ('style.css','desk.css','glass.css'))
     (out/'style.css').write_text(css)
