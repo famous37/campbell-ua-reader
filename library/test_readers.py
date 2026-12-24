@@ -1,0 +1,32 @@
+import sys,json
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+base=sys.argv[1].rstrip('/')+'/'
+books=json.loads(Path(sys.argv[2]).read_text())
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(args=['--no-sandbox'])
+    for b in books:
+        N=b['pages']; route=base+b['slug']+'/ao/'
+        for w in (390,1280):
+            p=browser.new_page(viewport={'width':w,'height':860},has_touch=w<600,is_mobile=w<600)
+            p.set_default_timeout(45000)
+            def check(n):
+                p.wait_for_selector(f'#paper.surface-ready #pageSurface[data-pdf-page="{n}"]')
+                p.wait_for_function(f'document.querySelector("#page").value==="{n}"&&!document.querySelector("#viewport").hasAttribute("aria-busy")')
+                assert str(N) in p.inner_text('#total')
+            def goto(n):
+                p.locator('#page').fill(str(n));p.locator('#page').press('Enter');check(n)
+            p.goto(route+'#p=1');check(1);p.locator('#next').click();check(2)
+            goto(b['cp']);assert 'Копірайт' in p.inner_text('#printed')
+            goto(min(25,N));p.locator('#mark').click();assert p.get_attribute('#mark','aria-pressed')=='true'
+            p.locator('#toc').click();p.locator('#search').fill('Обкладинка');p.get_by_text('Обкладинка',exact=False).first.wait_for();p.locator('#close').click()
+            p.locator('#viewSettingsOpen').click()
+            if w<600:
+                old=float(p.get_attribute('#pageSurface','data-pdf-scale'));p.locator('#plus').click();p.locator('#viewSettingsClose').click()
+            else:
+                p.locator('#viewSettingsClose').click();old=float(p.get_attribute('#pageSurface','data-pdf-scale'));p.locator('#plus').click()
+            p.wait_for_function(f'Number(document.querySelector("#pageSurface").dataset.pdfScale)>{old}')
+            p.locator('#full').click();p.wait_for_selector('body.reading');p.locator('#exitRead').click();p.wait_for_selector('body:not(.reading)')
+            goto(N);p.locator('#prev').click();check(N-1)
+            print('READER PASS',b['slug'],w,N,flush=True);p.close()
+    browser.close()
