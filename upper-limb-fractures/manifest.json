@@ -1,0 +1,246 @@
+{
+  "scope": "Upper limb fracture educational radiographs",
+  "credit": "Image credits and licences apply individually, not to unrelated site materials. No claim of ownership of third-party artwork.",
+  "assets": [
+    {
+      "file": "prox-humerus.jpg",
+      "clinical_description": "Proximal humerus surgical-neck fracture with greater tubercle involvement; Commons text erroneously calls it trochanter.",
+      "original_filename": "ProxHumeralFracture.png",
+      "original_source": "https://commons.wikimedia.org/wiki/File:ProxHumeralFracture.png",
+      "original_download": "https://upload.wikimedia.org/wikipedia/commons/4/42/ProxHumeralFracture.png",
+      "creator": "James Heilman, MD",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "original_credit": "Own work",
+      "original_dimensions": [
+        678,
+        782
+      ],
+      "original_sha256": "37294db48b1f4481e870b9fbea602aef86cf21305b2a1584e9d0f958f43ba541",
+      "web_dimensions": [
+        678,
+        782
+      ],
+      "web_bytes": 113219,
+      "web_sha256": "714f4c9de17bd2d4f17cc37a8980bc379711363fb70b48050ad3a18ad491c75d",
+      "git_blob_sha": "0e1f175d4a5b4ce7009693d543fb65b727dc5b91",
+      "changes": "JPEG re-encoding only; source artwork and labels preserved."
+    },
+    {
+      "file": "humerus-shaft.jpg",
+      "clinical_description": "Displaced midshaft humeral fracture.",
+      "original_filename": "MidShaftHumerousMark.png",
+      "original_source": "https://commons.wikimedia.org/wiki/File:MidShaftHumerousMark.png",
+      "original_download": "https://upload.wikimedia.org/wikipedia/commons/7/7c/MidShaftHumerousMark.png",
+      "creator": "James Heilman, MD",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "original_credit": "Own work",
+      "original_dimensions": [
+        672,
+        1101
+      ],
+      "original_sha256": "226ac402c27fbac24177217a7c35a2e40de5023f2037ea427951f14e861ac2d0",
+      "web_dimensions": [
+        672,
+        1101
+      ],
+      "web_bytes": 134992,
+      "web_sha256": "1db363066855d5533f53448ace57871084c7009320be1100781dbf4dbea19bf5",
+      "git_blob_sha": "c51de655ac133474bcaa7d4e7b9df895e5791a0b",
+      "changes": "JPEG re-encoding only; source artwork and labels preserved."
+    },
+    {
+      "file": "olecranon.jpg",
+      "clinical_description": "Displaced olecranon fracture, lateral radiograph; published Commons derivative of James Heilman, MD's OlecranonFracMark.png by Andrewmeyerson.",
+      "original_filename": "Olecranon Fracture X-Ray.jpg",
+      "original_source": "https://commons.wikimedia.org/wiki/File:Olecranon_Fracture_X-Ray.jpg",
+      "original_download": "https://upload.wikimedia.org/wikipedia/commons/b/be/Olecranon_Fracture_X-Ray.jpg",
+      "creator": "James Heilman, MD",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "original_credit": "File:OlecranonFracMark.png",
+      "original_dimensions": [
+        866,
+        637
+      ],
+      "original_sha256": "33c2009330103cc60cd5be3baa80904978a87f67db92248567fb05fb1e01ea0e",
+      "web_dimensions": [
+        866,
+        637
+      ],
+      "web_bytes": 105658,
+      "web_sha256": "95a52ae42b4b249711398b9cc808f149f3281b27ac1784f6c3b61f1288413bbb",
+      "git_blob_sha": "382cf4fe7e07ff03f3ff3a210976e5323db7a55c",
+      "changes": "JPEG re-encoding only; source artwork and labels preserved."
+    },
+    {
+      "file": "distal-radius-exfix.jpg",
+      "clinical_description": "Displaced intra-articular distal radius fracture; original source notes external fixator, hardware outside shown field.",
+      "original_filename": "Displaced distal radius fracture.jpg",
+      "original_source": "https://commons.wikimedia.org/wiki/File:Displaced_distal_radius_fracture.jpg",
+      "original_download": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Displaced_distal_radius_fracture.jpg",
+      "creator": "Curtishand",
+      "license": "Public domain",
+      "license_url": null,
+      "original_credit": "Own work",
+      "original_dimensions": [
+        1494,
+        1513
+      ],
+      "original_sha256": "20942aa57e02d5b7c9cdc13546e317458ae549f39f8db20d1bb645e6c35df289",
+      "web_dimensions": [
+        1494,
+        1513
+      ],
+      "web_bytes": 365894,
+      "web_sha256": "6065f188b85fc549126e26445bf483b2f7c4e7a5ca001323c49d0f1637e95a33",
+      "git_blob_sha": "8c82e8c081a4d90deeddb664747cb064aa8854de",
+      "changes": "JPEG re-encoding only; source artwork and labels preserved."
+    },
+    {
+      "file": "colles.jpg",
+      "clinical_description": "Colles-type distal radius fracture; three views.",
+      "original_filename": "Colles fracture.JPG",
+      "original_source": "https://commons.wikimedia.org/wiki/File:Colles_fracture.JPG",
+      "original_download": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Colles_fracture.JPG",
+      "creator": "Ashish j29",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "original_credit": "Own work",
+      "original_dimensions": [
+        3465,
+        2860
+      ],
+      "original_sha256": "c5a8a15811f5609f59f642fbaab4cac20c65cdeaaadf18b45852c99783c4afa4",
+      "web_dimensions": [
+        1800,
+        1486
+      ],
+      "web_bytes": 463907,
+      "web_sha256": "007d1c6647955651974b1a15beb8b270e37567efb41f6f31b17d2d56f7da7379",
+      "git_blob_sha": "b1d47ef1b03166aff93d0b2e63e9fa774ad32541",
+      "changes": "JPEG re-encoding and proportional downsampling only; source artwork and labels preserved."
+    },
+    {
+      "file": "scaphoid.jpg",
+      "clinical_description": "Subtle fracture lucency in scaphoid waist; Jarraya et al., Radiographically Occult and Subtle Fractures: A Pictorial Review, 2013, Fig. 3. doi:10.1155/2013/370169.",
+      "original_filename": "X-ray of subtle scaphoid fracture.jpg",
+      "original_source": "https://commons.wikimedia.org/wiki/File:X-ray_of_subtle_scaphoid_fracture.jpg",
+      "original_download": "https://upload.wikimedia.org/wikipedia/commons/2/2b/X-ray_of_subtle_scaphoid_fracture.jpg",
+      "creator": "Mohamed Jarraya, Daichi Hayashi, Frank W. Roemer, Michel D. Crema, Luis Diaz, Jane Conlin, Monica D. Marra, Nabil Jomaah and Ali Guermazi",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "original_credit": " (2013). \"Radiographically Occult and Subtle Fractures: A Pictorial Review\". Radiology Research and Practice 2013: 1–10. DOI:10.1155/2013/370169. ISSN 2090-1941. CC-BY 3.0",
+      "original_dimensions": [
+        600,
+        505
+      ],
+      "original_sha256": "536f03ffb1cb076a1d417d756b5b2d9b95e36ece5f9c14af783ea2625ab080a3",
+      "web_dimensions": [
+        600,
+        505
+      ],
+      "web_bytes": 109007,
+      "web_sha256": "536f03ffb1cb076a1d417d756b5b2d9b95e36ece5f9c14af783ea2625ab080a3",
+      "git_blob_sha": "76975b279f2c27a87eede245c7610a6cef158e12",
+      "changes": "Unmodified original file."
+    },
+    {
+      "file": "fifth-metacarpal.jpg",
+      "clinical_description": "Displaced subcapital fifth metacarpal (neck) fracture.",
+      "original_filename": "Fractured5thMetacarpalHead2018.jpg",
+      "original_source": "https://commons.wikimedia.org/wiki/File:Fractured5thMetacarpalHead2018.jpg",
+      "original_download": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Fractured5thMetacarpalHead2018.jpg",
+      "creator": "James Heilman, MD",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "original_credit": "Own work",
+      "original_dimensions": [
+        487,
+        733
+      ],
+      "original_sha256": "a70884a5f8014c79eb42b0ad4979a8cd0e6bf3918276d4e9b084684edd623a2b",
+      "web_dimensions": [
+        487,
+        733
+      ],
+      "web_bytes": 72245,
+      "web_sha256": "a70884a5f8014c79eb42b0ad4979a8cd0e6bf3918276d4e9b084684edd623a2b",
+      "git_blob_sha": "a6d20af59c3d749f77b87e2135b7803bdd72faea",
+      "changes": "Unmodified original file."
+    },
+    {
+      "file": "boxer-lateral.jpg",
+      "clinical_description": "Angulated distal fifth metacarpal fracture on lateral-oblique projection.",
+      "original_filename": "Boxers fracture-lateral xray.JPG",
+      "original_source": "https://commons.wikimedia.org/wiki/File:Boxers_fracture-lateral_xray.JPG",
+      "original_download": "https://upload.wikimedia.org/wikipedia/commons/7/74/Boxers_fracture-lateral_xray.JPG",
+      "creator": "Roberto J. Galindo",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "original_credit": "Own work",
+      "original_dimensions": [
+        2604,
+        3472
+      ],
+      "original_sha256": "f7f025bc70f43cd2efd3588c31a88b58f6ba61f4cf21e187d8244051a61d0cf0",
+      "web_dimensions": [
+        1350,
+        1800
+      ],
+      "web_bytes": 392140,
+      "web_sha256": "e6687c1d0c31eec50a39215505e1a1045c4fe73f67ab875585135fc8adc725a9",
+      "git_blob_sha": "72ea668cfb36d0fdaf07ae99777c19f9bf5b52f8",
+      "changes": "JPEG re-encoding and proportional downsampling only; source artwork and labels preserved."
+    },
+    {
+      "file": "monteggia-ap.jpg",
+      "clinical_description": "Adult Monteggia fracture-dislocation, AP view. Pfeffer55/Vitos-OKK. Same case as lateral.",
+      "original_filename": "Monteggia AP.jpg",
+      "original_source": "https://commons.wikimedia.org/wiki/File:Monteggia_AP.jpg",
+      "original_download": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Monteggia_AP.jpg",
+      "creator": "Pfeffer55",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "original_credit": "Own work",
+      "original_dimensions": [
+        358,
+        823
+      ],
+      "original_sha256": "ae09969514f3421dd985f57f73c8ac6bac6962836abe3ce77787f323943600ec",
+      "web_dimensions": [
+        358,
+        823
+      ],
+      "web_bytes": 31933,
+      "web_sha256": "ae09969514f3421dd985f57f73c8ac6bac6962836abe3ce77787f323943600ec",
+      "git_blob_sha": "5a9f8ad04856a5c14e86407291b826495d48795e",
+      "changes": "Unmodified original file."
+    },
+    {
+      "file": "monteggia-lateral.jpg",
+      "clinical_description": "Adult Monteggia fracture-dislocation, lateral view. Pfeffer55/Vitos-OKK. Same case as AP.",
+      "original_filename": "Monteggia LAT.jpg",
+      "original_source": "https://commons.wikimedia.org/wiki/File:Monteggia_LAT.jpg",
+      "original_download": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Monteggia_LAT.jpg",
+      "creator": "Pfeffer55",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "original_credit": "Own work",
+      "original_dimensions": [
+        891,
+        471
+      ],
+      "original_sha256": "abd11483e0bb65b9601bfef05e054398c30dd8c7884669b57557539f0980b280",
+      "web_dimensions": [
+        891,
+        471
+      ],
+      "web_bytes": 37813,
+      "web_sha256": "abd11483e0bb65b9601bfef05e054398c30dd8c7884669b57557539f0980b280",
+      "git_blob_sha": "f440f3d985164650de272c7e1b1852d618cc69ed",
+      "changes": "Unmodified original file."
+    }
+  ]
+}
