@@ -1,0 +1,1 @@
+Clinical radiographs, original JPEG images extracted without alteration, anonymised published case reports: knee.jpg — Benakrout et al. Cureus 2026;18:e102812 Figure 2, DOI 10.7759/cureus.102812; ankle.jpg — El Aissaoui et al. Cureus 2024;16:e53814 Figure 2, DOI 10.7759/cureus.53814. Both CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
