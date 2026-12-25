@@ -1,1 +1,289 @@
-undefined
+{
+  "scope": "Scapular fracture educational radiographs and CT",
+  "assets": [
+    {
+      "author": "Pires RE, Giordano V, de Souza FSM, Labronici PJ",
+      "publication": "Patient Saf Surg. 2021;15:6.",
+      "doi": "10.1186/s13037-020-00281-3",
+      "source_article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7789406/",
+      "source_pdf": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7789406.1/PMC7789406.1.pdf",
+      "source_pdf_sha256": "fe91570c23eb1d5dcffc5ae64694916a7d9c3765866c5db89316f037518bb426",
+      "source_pdf_page": 5,
+      "source_pdf_xref": 378,
+      "source_raster_sha256": "8e9c7681d6f6c2faed02b904d4c8a8e0f4e6687066ac4ece14e2202b95457d4b",
+      "figure": 2,
+      "panels": "A–D",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "clinical_description": "Displaced midshaft clavicle fracture plus infraglenoid scapular body fracture; AP and three 3D CT views; previous proximal humerus/glenoid injury sequelae also present.",
+      "file": "floating-shoulder.jpg",
+      "source_dimensions": [
+        1949,
+        1463
+      ],
+      "crop_box": [
+        0,
+        0,
+        1949,
+        491
+      ],
+      "crop_dimensions": [
+        1949,
+        491
+      ],
+      "web_dimensions": [
+        1800,
+        453
+      ],
+      "web_bytes": 197340,
+      "web_sha256": "7b69f1749fd20e3ea0f632e45b13b3b746bcfd3285c1aada38b2118436122ca8",
+      "changes": "Panel extraction; proportional downsampling; JPEG encoding only; no retouching or anatomical modification."
+    },
+    {
+      "author": "Pires RE, Giordano V, de Souza FSM, Labronici PJ",
+      "publication": "Patient Saf Surg. 2021;15:6.",
+      "doi": "10.1186/s13037-020-00281-3",
+      "source_article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7789406/",
+      "source_pdf": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7789406.1/PMC7789406.1.pdf",
+      "source_pdf_sha256": "fe91570c23eb1d5dcffc5ae64694916a7d9c3765866c5db89316f037518bb426",
+      "source_pdf_page": 6,
+      "source_pdf_xref": 389,
+      "source_raster_sha256": "8c7cb6f3646f2837e3d2fb1a7dc8fe87487dad98272780c502ab04c214e88ed3",
+      "figure": 3,
+      "panels": "A–C",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "clinical_description": "Comminuted infraglenoid scapular body fracture with angulation and glenoid medialisation, three 3D CT views.",
+      "file": "body-displaced-ct.jpg",
+      "source_dimensions": [
+        1949,
+        1441
+      ],
+      "crop_box": [
+        0,
+        0,
+        1382,
+        519
+      ],
+      "crop_dimensions": [
+        1382,
+        519
+      ],
+      "web_dimensions": [
+        1382,
+        519
+      ],
+      "web_bytes": 82187,
+      "web_sha256": "800fd0674b2dfa579b9231b6d9fc785dc77b2e525e83cdd3f32aa42b66776809",
+      "changes": "Panel extraction; JPEG encoding only; no retouching or anatomical modification."
+    },
+    {
+      "author": "Pires RE, Giordano V, de Souza FSM, Labronici PJ",
+      "publication": "Patient Saf Surg. 2021;15:6.",
+      "doi": "10.1186/s13037-020-00281-3",
+      "source_article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7789406/",
+      "source_pdf": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7789406.1/PMC7789406.1.pdf",
+      "source_pdf_sha256": "fe91570c23eb1d5dcffc5ae64694916a7d9c3765866c5db89316f037518bb426",
+      "source_pdf_page": 9,
+      "source_pdf_xref": 443,
+      "source_raster_sha256": "de0d9b0824cdee400f3dbd0f3a6164b402ffe612e3cbce4ab0d44f551bf0e29c",
+      "figure": 5,
+      "panels": "A–B",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "clinical_description": "Anteroinferior glenoid rim fracture (white arrowheads), small capsular fragments (yellow arrowheads), true AP/lateral radiographs and 3D CT.",
+      "file": "glenoid-rim.jpg",
+      "source_dimensions": [
+        1949,
+        1609
+      ],
+      "crop_box": [
+        0,
+        0,
+        1949,
+        341
+      ],
+      "crop_dimensions": [
+        1949,
+        341
+      ],
+      "web_dimensions": [
+        1800,
+        315
+      ],
+      "web_bytes": 150568,
+      "web_sha256": "94a207570287199eb241d4bc93752e3ca76acbdb1dcbcf65fe8a0bb534501515",
+      "changes": "Panel extraction; proportional downsampling; JPEG encoding only; no retouching or anatomical modification."
+    },
+    {
+      "author": "Pires RE, Giordano V, de Souza FSM, Labronici PJ",
+      "publication": "Patient Saf Surg. 2021;15:6.",
+      "doi": "10.1186/s13037-020-00281-3",
+      "source_article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7789406/",
+      "source_pdf": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7789406.1/PMC7789406.1.pdf",
+      "source_pdf_sha256": "fe91570c23eb1d5dcffc5ae64694916a7d9c3765866c5db89316f037518bb426",
+      "source_pdf_page": 10,
+      "source_pdf_xref": 446,
+      "source_raster_sha256": "1ea8f05680b6ff1f351c5b98025b74f950abf37622318670cccc5056642ce7b2",
+      "figure": 6,
+      "panels": "A–C",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "clinical_description": "Displaced inferior glenoid fragment extending to lateral pillar of scapular neck/body; AP/lateral/axillary radiographs, axial and reconstructed CT.",
+      "file": "glenoid-fossa.jpg",
+      "source_dimensions": [
+        1420,
+        1427
+      ],
+      "crop_box": [
+        0,
+        0,
+        1420,
+        917
+      ],
+      "crop_dimensions": [
+        1420,
+        917
+      ],
+      "web_dimensions": [
+        1420,
+        917
+      ],
+      "web_bytes": 366629,
+      "web_sha256": "57df6aa25c61b0b8fd6abff1002d27692696c7418915bfef20d4cda529dc9b61",
+      "changes": "Panel extraction; JPEG encoding only; no retouching or anatomical modification."
+    },
+    {
+      "author": "Pires RE, Giordano V, de Souza FSM, Labronici PJ",
+      "publication": "Patient Saf Surg. 2021;15:6.",
+      "doi": "10.1186/s13037-020-00281-3",
+      "source_article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7789406/",
+      "source_pdf": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7789406.1/PMC7789406.1.pdf",
+      "source_pdf_sha256": "fe91570c23eb1d5dcffc5ae64694916a7d9c3765866c5db89316f037518bb426",
+      "source_pdf_page": 13,
+      "source_pdf_xref": 502,
+      "source_raster_sha256": "818dc1d1722f29422304150658a920f3c1fc88aa3622c155cd0ac229042b0584",
+      "figure": 9,
+      "panels": "A–E",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "clinical_description": "Comminuted Kuhn II fracture of acromion and lateral edge of scapular spine; no obvious subacromial narrowing, radiographs and CT.",
+      "file": "acromion.jpg",
+      "source_dimensions": [
+        1420,
+        1067
+      ],
+      "crop_box": [
+        0,
+        0,
+        782,
+        1067
+      ],
+      "crop_dimensions": [
+        782,
+        1067
+      ],
+      "web_dimensions": [
+        782,
+        1067
+      ],
+      "web_bytes": 255682,
+      "web_sha256": "ffadb8f525c9c6469dab1adc2b2d382795b3aa7ee60b7284db44557bc46087a8",
+      "changes": "Panel extraction; JPEG encoding only; no retouching or anatomical modification."
+    },
+    {
+      "author": "Pires RE, Giordano V, de Souza FSM, Labronici PJ",
+      "publication": "Patient Saf Surg. 2021;15:6.",
+      "doi": "10.1186/s13037-020-00281-3",
+      "source_article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7789406/",
+      "source_pdf": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7789406.1/PMC7789406.1.pdf",
+      "source_pdf_sha256": "fe91570c23eb1d5dcffc5ae64694916a7d9c3765866c5db89316f037518bb426",
+      "source_pdf_page": 15,
+      "source_pdf_xref": 594,
+      "source_raster_sha256": "346ba3f8a7b680c96f2807153269e4e07964f8a5781d166ef1b7087bcfadffad",
+      "figure": 11,
+      "panels": "A–E",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "clinical_description": "Coracoid process and scapular spine fractures associated with AC dislocation; radiographs and 3D CT.",
+      "file": "coracoid-sssc.jpg",
+      "source_dimensions": [
+        1420,
+        1067
+      ],
+      "crop_box": [
+        0,
+        0,
+        813,
+        1067
+      ],
+      "crop_dimensions": [
+        813,
+        1067
+      ],
+      "web_dimensions": [
+        813,
+        1067
+      ],
+      "web_bytes": 209056,
+      "web_sha256": "206d5ab9a8c151a09d2e797df2043ac3c1771570b00b974be4245f27943838d1",
+      "changes": "Panel extraction; JPEG encoding only; no retouching or anatomical modification."
+    },
+    {
+      "author": "Hellerhoff",
+      "publication": "Wikimedia Commons, 3 January 2018",
+      "source_article": "https://commons.wikimedia.org/wiki/File:Scapulafraktur_32jm_-_Roe_CT_Volumen_Rendering_-_001.jpg",
+      "source_image": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Scapulafraktur_32jm_-_Roe_CT_Volumen_Rendering_-_001.jpg",
+      "source_raster_sha256": "f6c9144987fc69ebcdd606669782565be5d1a3f63397218d47b0b1541c520a2e",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "clinical_description": "Subtle fracture through upper scapular body/spine demonstrated by radiography and volume-rendered CT.",
+      "file": "body-xray-ct.jpg",
+      "source_dimensions": [
+        3665,
+        1626
+      ],
+      "crop_box": null,
+      "crop_dimensions": [
+        3665,
+        1626
+      ],
+      "web_dimensions": [
+        1800,
+        799
+      ],
+      "web_bytes": 288293,
+      "web_sha256": "8eb96f080cd7d23ff22495cd9a878e8cd3ebf0f9a352c4158fad14c47e580900",
+      "changes": "proportional downsampling; JPEG encoding only; no retouching or anatomical modification."
+    },
+    {
+      "author": "Amouzadeh Omrani F et al.",
+      "publication": "J Med Case Rep. 2024;18:94.",
+      "doi": "10.1186/s13256-024-04424-3",
+      "source_article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10924315/",
+      "source_image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10924315.1/13256_2024_4424_Fig1_HTML.jpg",
+      "source_raster_sha256": "0d83782a0583e247d186b45bf442ca14ae64286c5247d80d825aa5571b6b7b4b",
+      "figure": 1,
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "clinical_description": "Rare anatomical neck fracture assessed 6 weeks after injury, with increased glenopolar angle 73.94° and accompanying greater tubercle avulsion. This delayed case is not the usual reduced GPA example.",
+      "file": "anatomical-neck.jpg",
+      "source_dimensions": [
+        896,
+        890
+      ],
+      "crop_box": null,
+      "crop_dimensions": [
+        896,
+        890
+      ],
+      "web_dimensions": [
+        896,
+        890
+      ],
+      "web_bytes": 238173,
+      "web_sha256": "32d47b6b0b92cc402f3374a3469c5653e0ebbe2495b9eb49d3281e0747412a74",
+      "changes": "JPEG encoding only; no retouching or anatomical modification."
+    }
+  ]
+}
