@@ -1,0 +1,1 @@
+Matijasich P, Yatsonsky D, Dong T, Sharkey B, Lewis A. Pediatric Medial Condyle of Humerus Fracture Dislocation: A Case Report. Cureus 2023;15:e43942. DOI 10.7759/cureus.43942. Authors' Figures 2 and 6, original JPEGs extracted without changes from original PDF. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/.
