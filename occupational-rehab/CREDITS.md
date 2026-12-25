@@ -1,0 +1,1 @@
+Hand dynamometer. Ashashyou, 2018. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Hand_dynamometer.jpg. CC0 1.0 public domain dedication https://creativecommons.org/publicdomain/zero/1.0/. Display copy 750×1000 pixels.
