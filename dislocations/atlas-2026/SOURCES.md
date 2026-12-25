@@ -3,6 +3,7 @@
 Unmodified teaching figures for noncommercial medical education. Individual source licences apply. The original clinical material is credited below. Files starting with plate- are new instructional diagrams for this guide.
 
 * shoulder4.jpg — Alkaduhimi H et al. [Fig. 4](https://doi.org/10.1016/j.tjem.2016.09.008). © 2016 The Emergency Medicine Association of Turkey. [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
+* shoulder12.jpg — Alkaduhimi H et al. [Fig. 12](https://doi.org/10.1016/j.tjem.2016.09.008). © 2016 The Emergency Medicine Association of Turkey. [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 * shoulder15.jpg — Alkaduhimi H et al. [Fig. 15](https://doi.org/10.1016/j.tjem.2016.09.008). © 2016 The Emergency Medicine Association of Turkey. [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 * shoulder16.jpg — Alkaduhimi H et al. [Fig. 16](https://doi.org/10.1016/j.tjem.2016.09.008). © 2016 The Emergency Medicine Association of Turkey. [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 * elbow4.png — Rivera-Zarazúa S et al. [Fig. 6](https://doi.org/10.24875/RMU.20000069). © Universidad Autónoma de Nuevo León 2020. [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
