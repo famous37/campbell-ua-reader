@@ -1,0 +1,214 @@
+{
+  "source": "https://online.ao-alliance.org/images/PDF/AO_OTA_Classification/AOOTA_Classification_2018_Compendium.pdf",
+  "source_sha256": "8e3ec455c41378ef0b9d9692d9702cfbd52ca03b74fece718f95955d69d729d1",
+  "source_size": 19070696,
+  "source_pdflen": 173,
+  "citation": "Meinberg EG, Agel J, Roberts CS, Karam MD, Kellam JF. Fracture and Dislocation Classification Compendium—2018. J Orthop Trauma. 2018;32 Suppl 1:S1–S170. doi:10.1097/BOT.0000000000001063. PMID 29256945. Copyright AO Foundation and Orthopaedic Trauma Association.",
+  "reproduction_permission": "Foreword PDF page 4, printed S1 expressly authorizes figure reproduction and classification use for research, educational and/or medical purposes without permission; not Creative Commons. Only original vector artwork is rendered into PNG with crop rectangles; no drawings altered.",
+  "assets": [
+    {
+      "path": "/tmp/q15-assets/bone-code-map.png",
+      "physical_page": 7,
+      "printed_page": "S4",
+      "figure_or_code": "Figure 1",
+      "rect_pdf_points": [
+        298,
+        265,
+        565,
+        711
+      ],
+      "scale": 6,
+      "width": 1602,
+      "height": 2676,
+      "bytes": 777164,
+      "sha256": "c3711a0d52d95d3465787f1efc0cd83de174ac51b4d6dbd03fe21a07be31f74b"
+    },
+    {
+      "path": "/tmp/q15-assets/heim-end-segment.png",
+      "physical_page": 8,
+      "printed_page": "S5",
+      "figure_or_code": "Figure 2",
+      "rect_pdf_points": [
+        77,
+        229,
+        188,
+        377
+      ],
+      "scale": 7,
+      "width": 777,
+      "height": 1036,
+      "bytes": 89438,
+      "sha256": "d828140be551079194cb5317bfa4780689a6471bd4deb7a53a7e2dad16a30f9f"
+    },
+    {
+      "path": "/tmp/q15-assets/humerus-shaft-location.png",
+      "physical_page": 18,
+      "printed_page": "S15",
+      "figure_or_code": "12, shaft location",
+      "rect_pdf_points": [
+        279,
+        69,
+        352,
+        251
+      ],
+      "scale": 6,
+      "width": 438,
+      "height": 1092,
+      "bytes": 56489,
+      "sha256": "67f345bd768bf5a9f0b37d7135420dc58f976050e479253b1c7b6f03a1ee5204"
+    },
+    {
+      "path": "/tmp/q15-assets/12A.png",
+      "physical_page": 18,
+      "printed_page": "S15",
+      "figure_or_code": "12A simple",
+      "rect_pdf_points": [
+        91,
+        308,
+        165,
+        446
+      ],
+      "scale": 7,
+      "width": 518,
+      "height": 966,
+      "bytes": 40205,
+      "sha256": "6f8f1cdbac1a40e11d8f53adc5573b5a7bdd12f921aa835928dcc2d98f60ebf3"
+    },
+    {
+      "path": "/tmp/q15-assets/12B.png",
+      "physical_page": 18,
+      "printed_page": "S15",
+      "figure_or_code": "12B wedge",
+      "rect_pdf_points": [
+        265,
+        308,
+        339,
+        446
+      ],
+      "scale": 7,
+      "width": 518,
+      "height": 966,
+      "bytes": 42282,
+      "sha256": "2ce568a2f480972c50e91de72e35e75e22af26b89fd36c54ea52e669c5a7de27"
+    },
+    {
+      "path": "/tmp/q15-assets/12C.png",
+      "physical_page": 18,
+      "printed_page": "S15",
+      "figure_or_code": "12C multifragmentary",
+      "rect_pdf_points": [
+        431,
+        308,
+        505,
+        446
+      ],
+      "scale": 7,
+      "width": 518,
+      "height": 966,
+      "bytes": 41162,
+      "sha256": "282e0014267eb433c4a2e9d80e7fcb4030dc56203f3b13c2381f37904b13cd32"
+    },
+    {
+      "path": "/tmp/q15-assets/43A.png",
+      "physical_page": 59,
+      "printed_page": "S56",
+      "figure_or_code": "43A extraarticular",
+      "rect_pdf_points": [
+        92,
+        346,
+        168,
+        443
+      ],
+      "scale": 7,
+      "width": 532,
+      "height": 679,
+      "bytes": 43856,
+      "sha256": "941a8fd3c0724c315e0a0d41106e78f2920c9c18cfdb2c66b78ed1f57cf4e465"
+    },
+    {
+      "path": "/tmp/q15-assets/43B.png",
+      "physical_page": 59,
+      "printed_page": "S56",
+      "figure_or_code": "43B partial articular",
+      "rect_pdf_points": [
+        264,
+        346,
+        340,
+        443
+      ],
+      "scale": 7,
+      "width": 532,
+      "height": 679,
+      "bytes": 44967,
+      "sha256": "ca67fa76cd65bb298a592627062e1713b328045a35d1f226eea9f2619d11efe7"
+    },
+    {
+      "path": "/tmp/q15-assets/43C.png",
+      "physical_page": 59,
+      "printed_page": "S56",
+      "figure_or_code": "43C complete articular",
+      "rect_pdf_points": [
+        436,
+        346,
+        512,
+        443
+      ],
+      "scale": 7,
+      "width": 532,
+      "height": 679,
+      "bytes": 48632,
+      "sha256": "99c21020c4ac0e4a007fe6d044461519da6bce221819c1bdfc3e4a068a79a029"
+    },
+    {
+      "path": "/tmp/q15-assets/44A.png",
+      "physical_page": 68,
+      "printed_page": "S65",
+      "figure_or_code": "44A infrasyndesmotic",
+      "rect_pdf_points": [
+        78,
+        355,
+        174,
+        463
+      ],
+      "scale": 7,
+      "width": 672,
+      "height": 756,
+      "bytes": 79813,
+      "sha256": "070de34a6a82ae8dfb904825be3018d0ecfb497a6d5eff524963825da1b7f522"
+    },
+    {
+      "path": "/tmp/q15-assets/44B.png",
+      "physical_page": 68,
+      "printed_page": "S65",
+      "figure_or_code": "44B transsyndesmotic",
+      "rect_pdf_points": [
+        250,
+        355,
+        346,
+        463
+      ],
+      "scale": 7,
+      "width": 672,
+      "height": 756,
+      "bytes": 80090,
+      "sha256": "09242abf533cf7168cfef1777640b597c24cb691a1e40dc8e6babe224b58b399"
+    },
+    {
+      "path": "/tmp/q15-assets/44C.png",
+      "physical_page": 68,
+      "printed_page": "S65",
+      "figure_or_code": "44C suprasyndesmotic",
+      "rect_pdf_points": [
+        423,
+        355,
+        519,
+        463
+      ],
+      "scale": 7,
+      "width": 672,
+      "height": 756,
+      "bytes": 83311,
+      "sha256": "03fc3ccfe1e21b48616d8ca80fb7f4319bce94feb9003e724e83057553ec62e7"
+    }
+  ]
+}
