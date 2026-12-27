@@ -1,0 +1,98 @@
+name: Library reader v16
+on:
+  push:
+    paths: ['.github/workflows/library-v16.yml']
+permissions:
+  actions: read
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: campbell-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      expected: ${{ steps.check.outputs.expected }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: reader-v16
+          persist-credentials: false
+          repository: famous37/operative-approaches-reader
+          ref: db8f9999c78328066b19098c44617ec2bc9ece96
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52077061335
+          name: reader-baseline
+          path: archive
+      - run: mkdir dist && tar xf archive/baseline.tar -C dist
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52077420146
+          name: navigation
+          path: nav
+      - name: Apply the UI to the verified book manifests
+        id: check
+        run: |
+          set -eu
+          tar xf nav/navigation.tar
+          pip install -q pymupdf pillow playwright requests
+          python -u reader-v16/publish.py
+          echo "expected=$(cat expected.json)" >> "$GITHUB_OUTPUT"
+      - name: Exercise every book in Chromium on phone and desktop
+        run: |
+          set -eu
+          playwright install chromium >/dev/null
+          python -m http.server 8124 --bind 127.0.0.1 >/tmp/server.log 2>&1 &
+          python -u reader-v16/smoke.py
+      - name: Verify live book entry points are still the originals
+        run: |
+          python - <<'PY'
+          import json,requests,os,hashlib
+          for slug in json.load(open('keys.json')):
+              p=(slug+'/' if slug else '')+'index.html'
+              r=requests.get('https://famous37.github.io/'+os.environ['GITHUB_REPOSITORY'].split('/')[1]+'/'+p,timeout=45)
+              r.raise_for_status()
+              assert hashlib.sha256(r.content).hexdigest()==json.load(open('entries.json'))[p],p
+          PY
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+          retention-days: 7
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Verify published reader resources
+        env:
+          EXPECTED: ${{ needs.build.outputs.expected }}
+        run: |
+          python - <<'PY'
+          import os,urllib.request,json,time,hashlib
+          root='https://famous37.github.io/'+os.environ['GITHUB_REPOSITORY'].split('/')[1]+'/'
+          pending=json.loads(os.environ['EXPECTED'])
+          for i in range(15):
+              for f,digest in list(pending.items()):
+                  try:
+                      with urllib.request.urlopen(root+f+'?v='+os.environ['GITHUB_SHA'],timeout=25) as r:data=r.read()
+                      if hashlib.sha256(data).hexdigest()==digest:
+                          del pending[f]
+                          if f.endswith('index.html'):print('LIVE',root+f[:-10]+'?v=16')
+                  except Exception as e:print(e)
+              if not pending:break
+              time.sleep(7)
+          assert not pending,list(pending)
+          print('All public entry points, manifests, scripts, thumbnails and search samples verified')
+          PY
+# Build 1
