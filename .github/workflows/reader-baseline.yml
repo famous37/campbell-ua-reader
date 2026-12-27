@@ -1,0 +1,28 @@
+name: Preserve published reader files
+on:
+  push:
+    paths: ['.github/workflows/reader-baseline.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: reader-v16
+          persist-credentials: false
+      - run: pip install -q requests
+      - run: python -u reader-v16/snapshot.py
+      - run: |
+          du -sb dist
+          tar -cf baseline.tar -C dist .
+      - uses: actions/upload-artifact@v4
+        with:
+          path: baseline.tar
+          name: reader-baseline
+          retention-days: 7
+          compression-level: 1
+# Pass 1
