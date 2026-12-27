@@ -1,0 +1,33 @@
+name: Inspect published book readers
+on:
+  push:
+    paths: ['.github/workflows/readers-inventory.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Identify published files and current Pages snapshots
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" --jq '.artifacts[:20][] | [.id,.name,.size_in_bytes,.expired,.workflow_run.id,.digest]|@tsv'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs?per_page=40" --jq '.workflow_runs[:20][]|[.id,.name,.conclusion]|@tsv'
+          python - <<'PY'
+          import os, re, urllib.request as net, concurrent.futures as cf, html
+          def get(url):
+              try:return net.urlopen(url,timeout=15).read().decode()
+              except Exception:return ''
+          if os.getenv('GITHUB_REPOSITORY').endswith('approaches-reader'):
+              page=get("https://www.drshlemko.com/p/blog-page.html")
+              urls=sorted(set(re.findall(r'https://www.drshlemko.com/p/[^"\'<>? ]+\.html',page)))
+              def check(url):
+                  s=html.unescape(get(url))
+                  keys=set(re.findall(r'https://famous37.github.io/[a-zA-Z0-9/_-]+',s))
+                  if keys:print('BOOK',url,*sorted(keys)[:6])
+              print('Catalog',len(page),len(urls))
+              with cf.ThreadPoolExecutor(5) as pool:list(pool.map(check,urls[:50]))
+          PY
