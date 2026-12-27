@@ -1,0 +1,33 @@
+name: Prepare v16 navigation
+on:
+  push:
+    paths: ['.github/workflows/reader-index.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: reader-v16
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52077061335
+          name: reader-baseline
+          path: archive
+      - run: mkdir dist && tar xf archive/baseline.tar -C dist
+      - run: |
+          pip install -q pymupdf pillow requests
+          python -u reader-v16/indexer.py
+          tar -cf navigation.tar checks.json $(find dist -name reader-v16 -type d)
+      - uses: actions/upload-artifact@v4
+        with:
+          path: navigation.tar
+          name: navigation
+          retention-days: 7
+# revision 1
