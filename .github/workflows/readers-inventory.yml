@@ -13,21 +13,38 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -eu
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" --jq '.artifacts[:20][] | [.id,.name,.size_in_bytes,.expired,.workflow_run.id,.digest]|@tsv'
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs?per_page=40" --jq '.workflow_runs[:20][]|[.id,.name,.conclusion]|@tsv'
           python - <<'PY'
-          import os, re, urllib.request as net, concurrent.futures as cf, html
-          def get(url):
-              try:return net.urlopen(url,timeout=15).read().decode()
-              except Exception:return ''
-          if os.getenv('GITHUB_REPOSITORY').endswith('approaches-reader'):
-              page=get("https://www.drshlemko.com/p/blog-page.html")
-              urls=sorted(set(re.findall(r'https://www.drshlemko.com/p/[^"\'<>? ]+\.html',page)))
-              def check(url):
-                  s=html.unescape(get(url))
-                  keys=set(re.findall(r'https://famous37.github.io/[a-zA-Z0-9/_-]+',s))
-                  if keys:print('BOOK',url,*sorted(keys)[:6])
-              print('Catalog',len(page),len(urls))
-              with cf.ThreadPoolExecutor(5) as pool:list(pool.map(check,urls[:50]))
+          import pathlib as pl, os, json, re, concurrent.futures, urllib.request as u, hashlib
+          root='https://famous37.github.io/'+os.environ['GITHUB_REPOSITORY'].split('/')[1]+'/'
+          local=pl.Path('dist')
+          def fetch(k):
+              if local.is_dir():
+                  f=local/k
+                  return f.read_text() if f.is_file() else ''
+              try:return u.urlopen(root+k,timeout=30).read().decode()
+              except Exception as e:return ''
+          def scan(b):
+              m=fetch(b+'manifest.json')
+              h=fetch(b+'index.html')
+              if not m and not h:return
+              r=fetch(b+'reader-native.js')
+              c=fetch(b+'chunk-engine.js')
+              cfg=fetch(b+'chunks.json')
+              j=json.loads(m) if m else {}
+              info=[b, re.findall('<title>(.*?)</title>',h)[:1],len(h),len(r),len(c),len(m),len(cfg),re.findall("KEY=.{0,54}",r)[:1],re.findall("const key=.{0,48}",r)[:1],re.findall("new URL\\('([^']+pdf.mjs)",c)[:1], list(j),str(j.get("pages"))[:110],str(j.get("searchChunks"))[:120],cfg[:170]]
+              print('SITE',*info)
+              if not b or b=='native/':print('ROOT',b,h[:420].replace('\n',' '),re.findall('src="(.*?)"',h)[:6],m[:195])
+          if local.is_dir():
+              print("DIR",sorted(p.name for p in local.iterdir()))
+              print("HTML",[str(p) for p in local.rglob('index.html')][:60])
+              books=[str(p.parent.relative_to(local))+'/' for p in local.rglob("manifest.json") if p.parent.name!='preview']
+              print("MANIFEST",books[:50])
+              for b in ['']+books:scan(b)
+          else:
+              with concurrent.futures.ThreadPoolExecutor(6) as pool:
+                  list(pool.map(scan,['','ao/','native/']+[s+'/ao/' for s in 'manual esin solomin rockwood nonunion strobel burns tachdjian osteotomies trauma-atlas atlas trauma arthroscopy'.split()]))
+              for path in ['ready.json','assets-index.json','ao/assets-index.json','manual/assets-index.json','native/chunks.json']:
+                  data=fetch(path)
+                  if data:print('INDEX',path,len(data),data[:355])
           PY
+          
