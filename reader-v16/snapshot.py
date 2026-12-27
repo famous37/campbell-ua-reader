@@ -7,11 +7,19 @@ url='https://famous37.github.io/'+repo+'/'
 out=Path('dist')
 out.mkdir(exist_ok=True)
 state=threading.local()
+cooldown=0
 def read(path,row=None,source=url):
     if not hasattr(state,'http'):state.http=requests.Session()
-    for n in range(5):
+    global cooldown
+    for n in range(8):
         try:
+            while time.time()<cooldown:time.sleep(1)
             resp=state.http.get(source+path+('' if not n else '?stable='+str(n)),timeout=75)
+            if resp.status_code==429:
+                if time.time()>=cooldown:
+                    cooldown=time.time()+max(65,int(resp.headers.get("Retry-After","65")))
+                    print("Pausing for Pages rate limit",round(cooldown-time.time()),flush=True)
+                continue
             resp.raise_for_status()
             data=resp.content
             if row:
@@ -21,8 +29,9 @@ def read(path,row=None,source=url):
             if path.endswith('.pdf'):assert data.startswith(b'%PDF-')
             return data
         except Exception as e:
-            if n==4:raise
+            if n==7:raise
             time.sleep(.25*2**n)
+    raise RuntimeError(path)
 def save(path,row=None):
     assert not path.startswith('/') and '..' not in Path(path).parts
     target=out/path
@@ -58,6 +67,7 @@ if edition==0:
     links=[i for i,p in enumerate(manifest['pages'],1) if p['links']]
     print('Internal link pages',len(links),flush=True)
     def link(i):
+        time.sleep(.14)
         data=json.loads(save(f'ao/links6040/{i:05}.json'))
         assert len(data)==manifest['pages'][i-1]['links']
         if i==8:return
