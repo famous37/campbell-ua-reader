@@ -1,0 +1,87 @@
+[
+  {
+    "path": "manual/ao/manifest.json",
+    "bytes": 88161,
+    "sha256": "5b0c8d9d2c0c2e98d3b850d4db56015a3055a1a0866877d80bd4718deb34772f"
+  },
+  {
+    "path": "manual/assets-index.json",
+    "bytes": 162388,
+    "sha256": "74c660a55560fdd41d084fa2f982528898d935447824f516c4830b222306308b"
+  },
+  {
+    "path": "manual/ao/chunks.json",
+    "bytes": 2217,
+    "sha256": "c6b89f62658d9f9dbc63160fdd336418fc27a8f293f4dcd9dd6dd73a2851a621"
+  },
+  {
+    "path": "manual/ao/index.html",
+    "bytes": 17613,
+    "sha256": "5e8613219c3cfd0487b06e9fc024b1efba4a10142cf6b08792238f83f0f77376"
+  },
+  {
+    "path": "manual/ao/reader-v16/mini/1.webp",
+    "bytes": 1038,
+    "sha256": "6815f67785242c0f4a7c25fdf374da0d32f6374756aae8f38e27887c6768414d"
+  },
+  {
+    "path": "esin/ao/manifest.json",
+    "bytes": 27694,
+    "sha256": "21affcd485ba6c8d49fbb62d1d62c730b550dcc8e34feb4a0e04109c39ff6b20"
+  },
+  {
+    "path": "esin/assets-index.json",
+    "bytes": 52397,
+    "sha256": "683c0e1fc733a4a464b1eba17e879ebf6cb1de38175ce081694aab6bde327a30"
+  },
+  {
+    "path": "esin/ao/chunks.json",
+    "bytes": 1145,
+    "sha256": "5bcda2731c915e77538fbfc7c7f7327a225e94c842594d6b3729519e2e2c1c38"
+  },
+  {
+    "path": "esin/ao/index.html",
+    "bytes": 17715,
+    "sha256": "cc9ed125b2c7fc204dbb1057a17d9d9e689d75b3d0bc628a051763f87c9ed5f6"
+  },
+  {
+    "path": "esin/ao/reader-v16/mini/1.webp",
+    "bytes": 1236,
+    "sha256": "d2c50ddb984ad9ef71b99236b20c3c38805e8aeea8615444ace6e4c72b1d17e9"
+  },
+  {
+    "path": "ao/manifest.json",
+    "bytes": 1641069,
+    "sha256": "ea62263ece0b21f54dfc89adeedc872564f0646efea12aaac489796cbde65e58"
+  },
+  {
+    "path": "solomin/ao/manifest.json",
+    "bytes": 48629,
+    "sha256": "ea7751b802163b1e343795b0fa23a3930ec5546306bd944658f7f499b9df073e"
+  },
+  {
+    "path": "manual/ready.json",
+    "bytes": 1356,
+    "sha256": "383651ef7be1a4ec29f72863383d3c527be5cd3e7875965a2419925b865a3fdf"
+  },
+  {
+    "path": "manual/manifest.json",
+    "bytes": 42875,
+    "sha256": "5dec84b85fed3c6312539b66ca59be32170bca94cbec3ffe3bd367c519fef2bf"
+  },
+  {
+    "path": "manual/chunks/00001.pdf",
+    "sha256": "099f14adfc4d0c0f3ce8b04cffe7c82aa2c4ff878f179234647057b53db75094",
+    "bytes": 1050969
+  },
+  {
+    "path": "manual/chunks/00313.pdf",
+    "sha256": "c0755ba95985ac20bcf7de778fc502fc2da2aa911d3d7c8240348314f71ec75d",
+    "bytes": 1522196
+  },
+  {
+    "path": "manual/chunks/00697.pdf",
+    "sha256": "e88c399ca50a74a8484ce45e5f1d7033f821f3b6b95c58551a0be8b1adfb5ea6",
+    "bytes": 1801118
+  }
+]

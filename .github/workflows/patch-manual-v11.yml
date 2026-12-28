@@ -1,0 +1,86 @@
+name: Publish owner-approved Manual v11 only
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/patch-manual-v11.yml']
+permissions:
+  actions: read
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: campbell-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify exact preceding Pages artifact identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = famous37/campbell-ua-reader
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52242101304/artifacts" --jq '.artifacts[] | select(.id == 18029260788 and .name == "github-pages" and .expired == false and .size_in_bytes == 843814997 and .digest == "sha256:ea14674ea005dad60cb5f15bc0253c04db5237081d846262cbb098afa45fc806" and .workflow_run.head_sha == "2e529d3001f9f1bf0be7721e7039c4e14a901e1e") | .id' | grep -x 18029260788
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52242101304
+          name: github-pages
+          path: archive
+      - name: Restore exact preceding verified site and live baseline
+        run: |
+          set -euo pipefail
+          mkdir dist audit package
+          test -s archive/artifact.tar
+          tar -xf archive/artifact.tar -C dist
+          python editorial-20261228/manual-v11/verify-manual-deployment.py pre --dist dist --audit audit --baseline editorial-20261228/manual-v11/live-baseline.json
+      - name: Reconstruct only Manual from pinned archive
+        run: |
+          set -euo pipefail
+          command -v zstd
+          # Exact transport checksum, not a master PDF.
+          # Numbered fixed-width parts are ordered lexicographically; enforce sequence without gaps.
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('editorial-20261228/manual-v11')
+          parts=sorted(p.glob('archive.part-*'))
+          assert parts and [x.name for x in parts]==[f'archive.part-{i:04d}' for i in range(len(parts))]
+          PY
+          cat editorial-20261228/manual-v11/archive.part-* > release.tar.gz
+          echo 'da159509230485837a471380d4a3f90b865dc959cfd8503ec3ed2a70806c48dd  release.tar.gz' | sha256sum --check
+          tar -xf release.tar.gz -C package
+          python package/reconstruct-manual.py dist/manual package
+          python editorial-20261228/manual-v11/verify-manual-deployment.py post-build --dist dist --audit audit
+          cp editorial-20261228/manual-v11/verify-manual-deployment.py audit/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: manual-v11-scope-proof
+          path: audit
+          retention-days: 7
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+          retention-days: 7
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: manual-v11-scope-proof
+          path: audit
+      - id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Reverify every published Manual asset and unchanged sibling readers
+        run: python audit/verify-manual-deployment.py post-live --audit audit
