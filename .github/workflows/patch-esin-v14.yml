@@ -53,7 +53,7 @@ jobs:
           assert parts and [x.name for x in parts]==[f'archive.part-{i:04d}' for i in range(len(parts))]
           PY
           cat editorial-20261228/esin-v14/archive.part-* > release.tar.gz
-          echo 'PACKAGE_SHA256  release.tar.gz' | sha256sum --check
+          echo 'e9bc682d37ac5135c58b91a03ff38f63ef6750f45a314bde8a5975eb9ef87845  release.tar.gz' | sha256sum --check
           tar -xf release.tar.gz -C package
           python package/reconstruct-esin.py dist/esin package
           python editorial-20261228/esin-v14/verify-esin-deployment.py post-build --dist dist --audit audit
