@@ -1,0 +1,50 @@
+[
+  {
+    "path": "esin/ao/manifest.json",
+    "sha256": "ea84249e33d6b90c54ca3be29956a226b0d3871bd2f34dbccc5b473f11b0a2f7",
+    "bytes": 27106,
+    "etag": "\"6b30c466-69e2\""
+  },
+  {
+    "path": "esin/ao/chunks.json",
+    "sha256": "b43c4eecd452fc70603cc002ad5c44b18f8e3feef63688a2c42354604d00c833",
+    "bytes": 958,
+    "etag": "\"6b30c466-3be\""
+  },
+  {
+    "path": "esin/assets-index.json",
+    "sha256": "6672f35c90fbf793099a2389b65c2c94abd2e765619273911d94b552b2f2eeb3",
+    "bytes": 52015,
+    "etag": "\"6b30c466-cb2f\""
+  },
+  {
+    "path": "esin/ao/index.html",
+    "sha256": "81c857d85edbff5e427013c165d8ecbc0f4259ff3b2272bc99db314d639c515b",
+    "bytes": 17676,
+    "etag": "\"6b30c466-450c\""
+  },
+  {
+    "path": "esin/ao/chunk-engine.js",
+    "sha256": "da2ec4da1ee9f7ec70d4a2a664196167147d8b21c997129f0873529cdb2d9ce5",
+    "bytes": 6302,
+    "etag": "\"6b30c466-189e\""
+  },
+  {
+    "path": "ao/manifest.json",
+    "sha256": "ea62263ece0b21f54dfc89adeedc872564f0646efea12aaac489796cbde65e58",
+    "bytes": 1641069,
+    "etag": "\"6b30c456-190a6d\""
+  },
+  {
+    "path": "manual/ao/manifest.json",
+    "sha256": "5b0c8d9d2c0c2e98d3b850d4db56015a3055a1a0866877d80bd4718deb34772f",
+    "bytes": 88161,
+    "etag": "\"6b30c456-15861\""
+  },
+  {
+    "path": "solomin/ao/manifest.json",
+    "sha256": "ea7751b802163b1e343795b0fa23a3930ec5546306bd944658f7f499b9df073e",
+    "bytes": 48629,
+    "etag": "\"6b30c457-bdf5\""
+  }
+]

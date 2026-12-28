@@ -1,0 +1,86 @@
+name: Publish owner-approved ESIN v14 only
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/patch-esin-v14.yml']
+permissions:
+  actions: read
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: campbell-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify exact preceding Pages artifact identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = famous37/campbell-ua-reader
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52077707102/artifacts" --jq '.artifacts[] | select(.id == 17963516069 and .name == "github-pages" and .expired == false) | .id' | grep -x 17963516069
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52077707102
+          name: github-pages
+          path: archive
+      - name: Restore exact preceding verified site and live baseline
+        run: |
+          set -euo pipefail
+          mkdir dist audit package
+          test -s archive/artifact.tar
+          tar -xf archive/artifact.tar -C dist
+          python editorial-20261228/esin-v14/verify-esin-deployment.py pre --dist dist --audit audit --baseline editorial-20261228/esin-v14/live-baseline.json
+      - name: Reconstruct only ESIN from pinned archive
+        run: |
+          set -euo pipefail
+          command -v zstd
+          # e9bc682d37ac5135c58b91a03ff38f63ef6750f45a314bde8a5975eb9ef87845 must pin the exact owner-approved release transport, not a master PDF.
+          # Numbered fixed-width parts are ordered lexicographically; enforce sequence without gaps.
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('editorial-20261228/esin-v14')
+          parts=sorted(p.glob('archive.part-*'))
+          assert parts and [x.name for x in parts]==[f'archive.part-{i:04d}' for i in range(len(parts))]
+          PY
+          cat editorial-20261228/esin-v14/archive.part-* > release.tar.gz
+          echo 'PACKAGE_SHA256  release.tar.gz' | sha256sum --check
+          tar -xf release.tar.gz -C package
+          python package/reconstruct-esin.py dist/esin package
+          python editorial-20261228/esin-v14/verify-esin-deployment.py post-build --dist dist --audit audit
+          cp editorial-20261228/esin-v14/verify-esin-deployment.py audit/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: esin-v14-scope-proof
+          path: audit
+          retention-days: 7
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+          retention-days: 7
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: esin-v14-scope-proof
+          path: audit
+      - id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Reverify every published ESIN asset and unchanged sibling readers
+        run: python audit/verify-esin-deployment.py post-live --audit audit
