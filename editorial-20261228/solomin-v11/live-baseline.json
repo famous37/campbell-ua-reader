@@ -1,0 +1,47 @@
+[
+  {
+    "path": "solomin/ao/manifest.json",
+    "bytes": 48629,
+    "sha256": "ea7751b802163b1e343795b0fa23a3930ec5546306bd944658f7f499b9df073e"
+  },
+  {
+    "path": "solomin/assets-index.json",
+    "bytes": 73622,
+    "sha256": "9d67f908993ae61bc17e331c1ffc037c22334c8cffa819b9d196eb9855c5a387"
+  },
+  {
+    "path": "solomin/ao/chunks.json",
+    "bytes": 1606,
+    "sha256": "b522714c4197441be7b698ecb18700caa2f9dff96d169a097d91ba78ace8d0a1"
+  },
+  {
+    "path": "solomin/ao/index.html",
+    "bytes": 17712,
+    "sha256": "e7b1ad64a506d3fe54ba49bb5f6957f74353a2518240f8a81f29f5c3c61098fc"
+  },
+  {
+    "path": "manual/ao/manifest.json",
+    "bytes": 88671,
+    "sha256": "47a6326672483e491c31b770bc6e3b82c1c94edcfae9cd1d286068b68f5dd0ce"
+  },
+  {
+    "path": "manual/assets-index.json",
+    "bytes": 162405,
+    "sha256": "0a8a03180f98961715c9e858abe2b403417825d3bf9384b62ebcf8c1e9d51afa"
+  },
+  {
+    "path": "esin/ao/manifest.json",
+    "bytes": 27694,
+    "sha256": "21affcd485ba6c8d49fbb62d1d62c730b550dcc8e34feb4a0e04109c39ff6b20"
+  },
+  {
+    "path": "esin/assets-index.json",
+    "bytes": 52397,
+    "sha256": "683c0e1fc733a4a464b1eba17e879ebf6cb1de38175ce081694aab6bde327a30"
+  },
+  {
+    "path": "ao/manifest.json",
+    "bytes": 1641069,
+    "sha256": "ea62263ece0b21f54dfc89adeedc872564f0646efea12aaac489796cbde65e58"
+  }
+]
